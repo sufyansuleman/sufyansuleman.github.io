@@ -21,6 +21,7 @@ export interface Language {
 }
 
 export interface Profile {
+  collaborations?: { title: string; blurb: string; publications: string[] }[];
   name: string;
   title: string;
   affiliation: string;

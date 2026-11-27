@@ -27,7 +27,7 @@ const byYear = yearList.map((year) => ({
 }));
 const noYear = publications.filter((p) => p.year == null);
 import Badge from '../components/Badge.astro';
-import { projects } from '../lib/data';
+import { projects, profile } from '../lib/data';
 import { getItem } from '../lib/catalog';
 import { pubToOutput, itemHref, type OutputType } from '../lib/outputs';
 
@@ -149,6 +149,29 @@ function resolveLinks(project: (typeof projects)[number]) {
         );
       })}
     </div>
+
+    {(profile.collaborations ?? []).length > 0 && (
+      <div class="mt-20 border-t border-line pt-12 dark:border-[#233049]" id="collaborations">
+        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Collaborations</h2>
+        {(profile.collaborations ?? []).map((c) => (
+          <div class="mt-6 rounded-2xl border border-line bg-white p-6 dark:bg-[#111A2E] dark:border-[#233049]">
+            <h3 class="text-lg font-semibold text-primary dark:text-white">{c.title}</h3>
+            <p class="mt-2 text-ink dark:text-[#E5EAF2]">{c.blurb}</p>
+            <ul class="mt-4 space-y-2 text-sm">
+              {c.publications
+                .map((id) => pubById.get(id.toLowerCase()))
+                .filter((p): p is NonNullable<typeof p> => Boolean(p))
+                .map((p) => (
+                  <li>
+                    <a href={pubToOutput(p).href} target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover">{p.title}</a>
+                    <span class="text-muted">, {p.journal}, {p.year}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
 
     <div class="mt-20 border-t border-line pt-12 dark:border-[#233049]">
       <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Publications</h2>

@@ -1,14 +1,13 @@
 ---
 import { profile } from '../lib/data';
 const code = profile.analytics?.goatcounter ?? '';
-const since = profile.analytics?.since ?? '';
 ---
 
 {code && (
   <section class="container-x pb-16">
     <p class="border-t border-line pt-6 text-center text-sm text-muted dark:border-[#233049]">
       <span id="visitor-count" class="font-semibold text-primary dark:text-white" data-code={code}>…</span>
-      {since ? ` page views since ${since}` : ' page views'}
+      {' visitors'}
     </p>
   </section>
 )}

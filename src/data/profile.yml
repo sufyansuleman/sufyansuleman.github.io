@@ -1,14 +1,14 @@
 name: "Sufyan Suleman"
 title: "Postdoctoral Researcher"
 affiliation: "Department of Biomedicine, Aarhus University"
-affiliation_secondary: "Visiting Postdoctoral Researcher, NNF Center for Genomic Mechanisms of Disease, Broad Institute of MIT and Harvard"
+affiliation_secondary: "Visiting Postdoctoral Scholar, NNF Center for Genomic Mechanisms of Disease, Broad Institute of MIT and Harvard"
 location: "Aarhus, Denmark"
 tagline: "Health that starts from the person"
 kicker: "Geneticist and data scientist, working towards personalised health"
 descriptor: "Research scientist in statistical genetics of metabolic and psychiatric disease"
 statement_short:
-  - "I study how genetic variation shapes differences between people in metabolic and psychiatric health, from insulin sensitivity, obesity and type 2 diabetes to the biology that obesity shares with ADHD and depression."
-  - "I work with biobank-scale cohorts and statistical genetics, and I release the software, courses and data that come out of that work."
+  - "I am a human geneticist working on common and rare disease. My PhD showed that fasting and dynamic measures of insulin sensitivity have distinct genetic architectures, and I now lead analyses of the shared genetics of obesity and ADHD in biobank-scale cohorts."
+  - "I also contribute exome sequencing analysis and variant interpretation to studies of rare inherited disorders, and I build open-source R tools for metabolic and clinical biomarkers that others can use in their own work."
 hero_lead: "No two people are the same."
 hero_paragraphs:
   - "Two people can follow the same diet and see their health change in different ways. The same exercise can bring one person a large weight loss and another almost none. Two people can share a diagnosis, similar symptoms and the same treatment, and still respond differently. One improves a great deal while the other barely changes."
@@ -59,11 +59,22 @@ emails_institutional:
     address: "sufyan@biomed.au.dk"
   - label: "Broad Institute"
     address: "ssuleman@broadinstitute.org"
-bio_short: "Computational biologist and geneticist studying metabolic and psychiatric disease, with a background in biotechnology and molecular biology. Postdoctoral researcher at Aarhus University and the Broad Institute; builds open-source R tools, reproducible pipelines and courses that make genomic and clinical data more usable."
+bio_short: "Human geneticist working on common and rare disease, studying metabolic and psychiatric health, with a background in biotechnology and molecular biology. Postdoctoral researcher at Aarhus University and the Broad Institute; builds open-source R tools, reproducible pipelines and courses that make genomic and clinical data more usable."
 bio_long: |
-  I am a computational biologist and geneticist studying how genetic variation contributes to differences in metabolic and psychiatric health. I began in biotechnology and molecular biology before moving into statistical genetics, where my doctoral work investigated the genetic architecture of insulin sensitivity and its links to type 2 diabetes, obesity and cardiovascular disease. My current research examines the shared genetic architecture of obesity and psychiatric traits, with a focus on ADHD, using large population cohorts and methods including polygenic risk scores, Mendelian randomisation, PheWAS and integrative genomics.
+  I am a human geneticist working on common and rare disease, studying how genetic variation contributes to differences in metabolic and psychiatric health. I began in biotechnology and molecular biology before moving into statistical genetics. My doctoral work at the University of Copenhagen showed that fasting and dynamic measures of insulin sensitivity have distinct genetic architectures, and examined their links to type 2 diabetes, obesity and cardiovascular disease. My current research examines the shared genetic architecture of obesity and psychiatric traits, with a focus on ADHD, using large population cohorts and methods including polygenic risk scores, Mendelian randomisation, PheWAS and integrative genomics.
+
+  Alongside this, I contribute exome sequencing analysis and variant interpretation to collaborative studies of rare inherited disorders, including in consanguineous families. I also build open-source R packages for metabolic and clinical biomarkers, released on CRAN, so that the methods I use are available to others.
 
   Across this work I keep returning to one question. Why do people with apparently similar characteristics experience such different trajectories of health and disease? Statistical genetics is my way into that question, using genetics, clinical phenotypes and large-scale data to look at the biological variation hidden within population averages.
+collaborations:
+  - title: "Rare inherited disease: exome sequencing and variant interpretation"
+    blurb: "Exome sequencing analysis and variant interpretation contributed to collaborative studies of rare inherited disorders, including in consanguineous families."
+    publications:
+      - "10.1159/000553060"
+      - "10.1111/cge.14444"
+      - "10.1002/jgm.3601"
+      - "10.1007/s10048-022-00692-7"
+      - "10.1007/s00251-022-01278-1"
 research_themes:
   - name: "Metabolic Disease Genetics"
     blurb: "Genetic architecture of type 2 diabetes, obesity and insulin resistance"
@@ -71,6 +82,8 @@ research_themes:
     blurb: "GWAS and genetic risk scores for insulin sensitivity"
   - name: "Psychiatric Genetics"
     blurb: "Shared genetics of ADHD, depression and body weight"
+  - name: "Rare Disease Genetics"
+    blurb: "Exome sequencing and variant interpretation in inherited disorders"
   - name: "Genomics"
     blurb: "GWAS, polygenic scoring and integrative genomic analysis"
   - name: "Genetic Epidemiology"
