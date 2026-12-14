@@ -1,5 +1,4 @@
 ---
-import CallToAction from '../../components/CallToAction.astro';
 import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ButtonLink from '../../components/ButtonLink.astro';
@@ -116,6 +115,5 @@ const banner = existsSync(new URL(`../../../public/covers/${item.slug}.jpg`, imp
         )}
       </aside>
     </div>
-    <CallToAction kind="course" name={item.title} />
   </section>
 </Base>

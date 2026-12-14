@@ -1,6 +1,5 @@
 ---
 import Base from './Base.astro';
-import MailLine from '../components/MailLine.astro';
 import type { MarkdownHeading } from 'astro';
 
 interface Crumb {
@@ -14,12 +13,10 @@ interface Props {
   updated?: string;
   crumbs: Crumb[];
   headings: MarkdownHeading[];
-  mailText: string;
-  mailSubject: string;
   statusLabel?: string;
 }
 
-const { title, summary, updated, crumbs, headings, mailText, mailSubject, statusLabel } = Astro.props;
+const { title, summary, updated, crumbs, headings, statusLabel } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
 ---
 
@@ -68,8 +65,5 @@ const toc = headings.filter((h) => h.depth === 2);
       )}
     </div>
 
-    <div class="mt-10 max-w-3xl">
-      <MailLine text={mailText} subject={mailSubject} />
-    </div>
   </section>
 </Base>

@@ -16,9 +16,6 @@ items:
       audience: "Researchers working with clinical trial or cohort data"
       keyword: "Health"
       motif: heartbeat
-    cta:
-      question: "Do you have data with hundreds of variables and need the standard indices out of it?"
-      detail: "HealthMarkers computes over 290 of them from a single table. I can help you map your columns, choose the right markers, and run it on your cohort."
 
   - slug: InsuSensCalc
     category: tool
@@ -37,9 +34,6 @@ items:
       audience: "Metabolic and diabetes researchers"
       keyword: "Calc"
       motif: curves
-    cta:
-      question: "Which insulin sensitivity indices do you work with, or are you planning to compute all of them?"
-      detail: "I can help you pick the indices that fit your measurements, check units, and run them across your cohort."
 
   - slug: IsletCalc
     category: tool
@@ -52,7 +46,7 @@ items:
       site: https://sufyansuleman.github.io/IsletCalc/
       docs: https://sufyansuleman.github.io/IsletCalc/
       github: https://github.com/sufyansuleman/IsletCalc
-      doi: https://doi.org/10.5281/zenodo.21420134
+      doi: https://doi.org/10.5281/zenodo.21420133
     cover:
       what: "Surrogate indices of pancreatic islet hormone release"
       audience: "Researchers analysing fasting and OGTT measurements"
@@ -60,9 +54,6 @@ items:
       motif: islet
 
   # private repo, metadata is manual unless GH_PAT is set
-    cta:
-      question: "Which beta-cell or glucagon indices do you need, or all of them?"
-      detail: "I can help you match the indices to your OGTT and glucagon data and run them across your cohort."
 
   - slug: isat
     label: WEB APP AND CLI
@@ -82,9 +73,6 @@ items:
       audience: "Researchers with cohort or trial measurements"
       keyword: "ISAT"
       motif: curves
-    cta:
-      question: "Do you need insulin sensitivity indices without writing any code?"
-      detail: "ISAT runs in the browser for files up to 100,000 people and as a single Linux binary for anything larger. I can help you map your columns, check units and set it up on your cluster."
 
   - slug: R_basic
     category: course
@@ -172,9 +160,6 @@ items:
       audience: "Trial data managers and statisticians"
       keyword: "Platform"
       motif: trial
-    cta:
-      question: "Managing data from a multi-site or adaptive trial?"
-      detail: "I can help you adapt this pipeline, write your validation rules as configuration, and set up the reporting."
 
   - slug: isi_t2d_nat_24
     category: tool

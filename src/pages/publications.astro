@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import PubItem from '../components/PubItem.astro';
+import { getPublications, years, isConference } from '../lib/publications';
+import { profile } from '../lib/data';
+
+const publications = getPublications();
+const articles = publications.filter((p) => !isConference(p));
+const abstracts = publications.filter(isConference);
+const byYear = years()
+  .map((year) => ({ year, items: articles.filter((p) => p.year === year) }))
+  .filter((g) => g.items.length > 0);
+const noYear = articles.filter((p) => p.year == null);
+const firstAuthor = articles.filter((p) => p.authors[0]?.is_self).length;
+---
+
+<Base title="Publications">
+  <section class="container-x py-20">
+    <SectionHeader page title="Publications" lede="Journal articles and conference abstracts. Full record on ORCID." />
+    <p class="mt-3 text-sm text-muted">{articles.length} journal articles, {firstAuthor} as first author</p>
+    <p class="mt-1 text-sm">
+      <a href={profile.socials.orcid} target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover">ORCID record</a>
+    </p>
+
+    <div class="mt-12" id="journal-articles">
+      <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Journal articles</h2>
+      {byYear.map(({ year, items }) => (
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold text-primary dark:text-white">{year}</h3>
+          <ul class="mt-2">
+            {items.map((pub) => <PubItem pub={pub} />)}
+          </ul>
+        </div>
+      ))}
+      {noYear.length > 0 && (
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold text-primary dark:text-white">Undated</h3>
+          <ul class="mt-2">
+            {noYear.map((pub) => <PubItem pub={pub} />)}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    {abstracts.length > 0 && (
+      <div class="mt-16 border-t border-line pt-10 dark:border-[#233049]" id="conference-abstracts">
+        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Conference abstracts</h2>
+        <ul class="mt-2">
+          {abstracts.map((pub) => <PubItem pub={pub} />)}
+        </ul>
+      </div>
+    )}
+  </section>
+</Base>

@@ -5,9 +5,8 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { label: 'Research', href: '/research/' },
+  { label: 'Publications', href: '/publications/' },
   { label: 'Software', href: '/tools/' },
   { label: 'Teaching', href: '/courses/' },
-  { label: 'Outputs', href: '/outputs/' },
-  { label: 'Writing', href: '/writing/' },
-  { label: 'About', href: '/about/' }
+  { label: 'CV', href: '/cv/' }
 ];

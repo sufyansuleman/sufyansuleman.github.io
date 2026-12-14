@@ -3,48 +3,6 @@ title: "Postdoctoral Researcher"
 affiliation: "Department of Biomedicine, Aarhus University"
 affiliation_secondary: "Visiting Postdoctoral Scholar, NNF Center for Genomic Mechanisms of Disease, Broad Institute of MIT and Harvard"
 location: "Aarhus, Denmark"
-tagline: "Health that starts from the person"
-kicker: "Geneticist and data scientist, working towards personalised health"
-descriptor: "Research scientist in statistical genetics of metabolic and psychiatric disease"
-statement_short:
-  - "I am a human geneticist working on common and rare disease. My PhD showed that fasting and dynamic measures of insulin sensitivity have distinct genetic architectures, and I now lead analyses of the shared genetics of obesity and ADHD in biobank-scale cohorts."
-  - "I also contribute exome sequencing analysis and variant interpretation to studies of rare inherited disorders, and I build open-source R tools for metabolic and clinical biomarkers that others can use in their own work."
-hero_lead: "No two people are the same."
-hero_paragraphs:
-  - "Two people can follow the same diet and see their health change in different ways. The same exercise can bring one person a large weight loss and another almost none. Two people can share a diagnosis, similar symptoms and the same treatment, and still respond differently. One improves a great deal while the other barely changes."
-  - "These differences are real and not just random variation. They are part of human biology. We are all unique, and different from one another, even when we can be grouped by what we share, and I want to understand why."
-statement_eyebrow: "Why I do this"
-statement_aside: "The biology is in the variation between individuals."
-values_title: "What I stand for"
-values:
-  - "Health that starts from the person"
-  - "Data, analysis and statistics at the core of the work"
-  - "Open and reproducible science"
-statement_paragraphs:
-  - "My research combines genetics, statistics and human biology. I study how genetic variation contributes to differences in metabolic and psychiatric health, from insulin sensitivity, obesity and type 2 diabetes to the biology that obesity shares with psychiatric disorders."
-  - "This interest grew out of a career path that did not run in a straight line. I have moved through several fields of health, medicine and biology, from protein biochemistry, developmental biology and cancer genomics at the bench, through experimental disease models, to statistics, data science and human genetics. Each field taught me to look at health from a different level, first molecules and cells, then organisms, and finally populations."
-  - "Moving between these fields also taught me how to approach a question. Look beyond the average. Test the result. Ask what biology could explain it. Build the tools that let others do the same."
-  - "Today I work with large-scale human data and statistical genetics to move from association towards understanding. Each person carries a unique combination of genetic variants, part of what makes them who they are and part of why their risk of disease differs from that of others. Reading this variation, together with what can be measured in the person, is the first step towards an understanding of health, disease and treatment that starts from the individual."
-subheadline: "Health that starts from the person. Research tools, courses and open science for metabolic and mental health."
-roles:
-  - "Postdoctoral Researcher"
-  - "Open Science Advocate"
-  - "Scientific Software Developer"
-  - "Educator"
-  - "Builder of Research Tools"
-interests:
-  - "Personalised Health"
-  - "Metabolic Disease Genetics"
-  - "Insulin Genetics"
-  - "Nutrition and Physical Activity"
-  - "Psychiatric Genetics"
-  - "T2D and Obesity"
-  - "Genomics"
-  - "Genetic Epidemiology"
-  - "Biomarker Software"
-  - "Clinical Data Science"
-  - "Open Science"
-  - "Reproducible Research"
 analytics:
   goatcounter: "sufyansuleman"
   since: "September 2026"
@@ -52,22 +10,23 @@ socials:
   github: "https://github.com/sufyansuleman"
   orcid: "https://orcid.org/0000-0001-6612-6915"
   linkedin: "https://www.linkedin.com/in/sufyan-suleman/"
-  scholar: ""
+  scholar: "https://scholar.google.com/citations?user=1-HFFcUAAAAJ"
   email: "sufyansuleman@hotmail.com"
 emails_institutional:
   - label: "Aarhus University"
     address: "sufyan@biomed.au.dk"
   - label: "Broad Institute"
     address: "ssuleman@broadinstitute.org"
-bio_short: "Human geneticist working on common and rare disease, studying metabolic and psychiatric health, with a background in biotechnology and molecular biology. Postdoctoral researcher at Aarhus University and the Broad Institute; builds open-source R tools, reproducible pipelines and courses that make genomic and clinical data more usable."
+bio_short: "I am a human geneticist at Aarhus University and the Broad Institute, studying how genetic variation shapes differences in metabolic and psychiatric health. My PhD at the University of Copenhagen showed that fasting and dynamic measures of insulin sensitivity have distinct genetic architectures, and I now lead analyses of the shared genetics of obesity and ADHD in biobank-scale cohorts. I also contribute exome analysis to rare disease studies and build open-source R tools for clinical biomarkers."
 bio_long: |
   I am a human geneticist working on common and rare disease, studying how genetic variation contributes to differences in metabolic and psychiatric health. I began in biotechnology and molecular biology before moving into statistical genetics. My doctoral work at the University of Copenhagen showed that fasting and dynamic measures of insulin sensitivity have distinct genetic architectures, and examined their links to type 2 diabetes, obesity and cardiovascular disease. My current research examines the shared genetic architecture of obesity and psychiatric traits, with a focus on ADHD, using large population cohorts and methods including polygenic risk scores, Mendelian randomisation, PheWAS and integrative genomics.
 
   Alongside this, I contribute exome sequencing analysis and variant interpretation to collaborative studies of rare inherited disorders, including in consanguineous families. I also build open-source R packages for metabolic and clinical biomarkers, released on CRAN, so that the methods I use are available to others.
 
-  Across this work I keep returning to one question. Why do people with apparently similar characteristics experience such different trajectories of health and disease? Statistical genetics is my way into that question, using genetics, clinical phenotypes and large-scale data to look at the biological variation hidden within population averages.
+  Two people can follow the same diet, share a diagnosis or receive the same treatment, and still respond differently. I see these differences as biology rather than noise. My path through biochemistry, cancer genomics, experimental disease models and statistical genetics has been a way of studying them at different levels, from molecules to populations, and large human cohorts now let me read that variation and move from association towards understanding.
 collaborations:
   - title: "Rare inherited disease: exome sequencing and variant interpretation"
+    contribution: "exome data analysis and variant interpretation; for the glycogen storage disease study also study design and drafting of methods and results."
     blurb: "Exome sequencing analysis and variant interpretation contributed to collaborative studies of rare inherited disorders, including in consanguineous families."
     publications:
       - "10.1159/000553060"
@@ -75,25 +34,28 @@ collaborations:
       - "10.1002/jgm.3601"
       - "10.1007/s10048-022-00692-7"
       - "10.1007/s00251-022-01278-1"
-research_themes:
-  - name: "Metabolic Disease Genetics"
-    blurb: "Genetic architecture of type 2 diabetes, obesity and insulin resistance"
-  - name: "Insulin Genetics"
-    blurb: "GWAS and genetic risk scores for insulin sensitivity"
-  - name: "Psychiatric Genetics"
-    blurb: "Shared genetics of ADHD, depression and body weight"
-  - name: "Rare Disease Genetics"
-    blurb: "Exome sequencing and variant interpretation in inherited disorders"
-  - name: "Genomics"
-    blurb: "GWAS, polygenic scoring and integrative genomic analysis"
-  - name: "Genetic Epidemiology"
-    blurb: "Biobank-scale cohorts and consortium meta-analysis"
-  - name: "Biomarker Software"
-    blurb: "R packages for insulin sensitivity, islet function and clinical biomarkers"
-  - name: "Clinical Data Science"
-    blurb: "Reproducible pipelines for clinical and trial data"
-  - name: "Open and Reproducible Science"
-    blurb: "Open-source software, courses and archived outputs"
+research_areas:
+  - slug: insulin
+    name: "Insulin sensitivity and type 2 diabetes"
+    blurb: "Genetic architecture of fasting and dynamic insulin sensitivity, and its links to type 2 diabetes, obesity and cardiovascular disease."
+    projects:
+      - insulin-sensitivity-genetics
+      - trisk95-skin-glucose-biomarker
+  - slug: obesity-psychiatry
+    name: "Obesity and psychiatric disorders"
+    blurb: "Shared genetics and biology of obesity, ADHD and depression in biobank-scale cohorts."
+    projects:
+      - adhd-obesity-genetics
+  - slug: rare-disease
+    name: "Rare inherited disease"
+    blurb: "Exome sequencing analysis and variant interpretation in families with rare disorders."
+    projects: []
+  - slug: software
+    name: "Open research software"
+    blurb: "R packages and reproducible pipelines for metabolic and clinical biomarkers."
+    projects: []
+    tools: [HealthMarkers, InsuSensCalc, IsletCalc]
+    link: /tools/
 
 languages:
   - language: "English"
@@ -102,3 +64,5 @@ languages:
     level: "Conversational"
   - language: "Urdu"
     level: "Native"
+  - language: "Arabic"
+    level: "Basic"

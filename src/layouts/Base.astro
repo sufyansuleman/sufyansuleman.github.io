@@ -12,12 +12,12 @@ interface Props {
 
 const {
   title,
-  description = 'Sufyan Suleman, geneticist at Aarhus University. Health that starts from the person: research tools, courses and publications on metabolic and mental health, with genetics as one tool among several.',
+  description = profile.bio_short,
   ogImage = '/og.png'
 } = Astro.props;
 
 const isHome = title === 'Home';
-const pageTitle = isHome ? 'Sufyan Suleman · Health that starts from the person' : `${title} · Sufyan Suleman`;
+const pageTitle = isHome ? 'Sufyan Suleman · Human geneticist' : `${title} · Sufyan Suleman`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const personJsonLd = {
@@ -25,9 +25,12 @@ const personJsonLd = {
   '@type': 'Person',
   name: profile.name,
   jobTitle: profile.title,
-  affiliation: [profile.affiliation, profile.affiliation_secondary].filter(Boolean),
-  sameAs: Object.values(profile.socials).filter((v) => v && v.startsWith('http')),
-  url: Astro.site?.toString()
+  affiliation: [
+    { '@type': 'Organization', name: 'Aarhus University' },
+    { '@type': 'Organization', name: 'Broad Institute of MIT and Harvard' }
+  ],
+  url: 'https://sufyansuleman.github.io/',
+  sameAs: [profile.socials.orcid, profile.socials.github, profile.socials.linkedin, profile.socials.scholar].filter(Boolean)
 };
 ---
 

@@ -14,8 +14,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   img{width:300px;height:300px;border-radius:50%;box-shadow:0 12px 40px rgba(11,37,69,.18)}
   .bar{position:absolute;left:0;top:0;width:100%;height:10px;background:linear-gradient(90deg,#0B2545,#0E9F8E)}
 </style></head><body><div class="bar"></div>
-<div><h1>${profile.name}</h1><div class="k">${profile.tagline}</div>
-<div class="a">${profile.title}, ${profile.affiliation}<br>${profile.affiliation_secondary ?? ''}</div>
+<div><h1>${profile.name}</h1><div class="k">${profile.title}</div>
+<div class="a">${profile.affiliation}<br>${profile.affiliation_secondary ?? ''}</div>
 <div class="u">sufyansuleman.github.io</div></div>
 <img src="data:image/jpeg;base64,${photo}"></body></html>`;
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

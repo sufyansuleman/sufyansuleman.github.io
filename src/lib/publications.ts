@@ -44,6 +44,7 @@ interface PublicationOverride {
 interface PublicationsYaml {
   topics: string[];
   exclude: string[];
+  selected?: string[];
   add: Omit<Publication, 'topics' | 'links'>[];
   entries: Record<string, PublicationOverride>;
 }
@@ -110,18 +111,8 @@ export function getArchives(): Publication[] {
   return archives;
 }
 
-export const topics: string[] = overrides.topics;
-
 export function years(): number[] {
   return [...new Set(merged.map((p) => p.year).filter((y): y is number => y != null))].sort((a, b) => b - a);
-}
-
-export function latest(n: number): Publication[] {
-  return merged.slice(0, n);
-}
-
-export function count(): number {
-  return merged.length;
 }
 
 // Conference papers and meeting abstracts (some abstracts are indexed as journal articles).
@@ -129,12 +120,12 @@ export function isConference(pub: Publication): boolean {
   return pub.type === 'conference-paper' || /^Abstract \d+/.test(pub.title);
 }
 
-export function countArticles(): number {
-  return merged.filter((p) => !isConference(p)).length;
+// Publications.yml `selected` (ids, in order) if present, otherwise the n newest journal articles.
+export function getSelected(n: number): Publication[] {
+  const ids = overrides.selected ?? [];
+  if (ids.length > 0) {
+    const byId = new Map(merged.map((p) => [p.id, p]));
+    return ids.map((id) => byId.get(id)).filter((p): p is Publication => Boolean(p));
+  }
+  return merged.filter((p) => !isConference(p)).slice(0, n);
 }
-
-export function countConference(): number {
-  return merged.filter(isConference).length;
-}
-
-export const fetchedAt: string = works.fetched_at;

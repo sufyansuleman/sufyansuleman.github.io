@@ -36,6 +36,12 @@ jobs:
         run: npm run fetch
         continue-on-error: true
 
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Build CV PDF
+        run: npm run cv:pdf
+
       - name: Build
         run: npm run build
 

@@ -1,166 +1,104 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
+import { Icon } from 'astro-icon/components';
 import ButtonLink from '../components/ButtonLink.astro';
-import Badge from '../components/Badge.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import CardGrid from '../components/CardGrid.astro';
-import Card from '../components/Card.astro';
-import Cover from '../components/Cover.astro';
 import PubItem from '../components/PubItem.astro';
 import VisitorCount from '../components/VisitorCount.astro';
-import { profile, projects } from '../lib/data';
-import { getItems } from '../lib/catalog';
-import { latest, countArticles, countConference } from '../lib/publications';
+import { profile } from '../lib/data';
+import { getSelected } from '../lib/publications';
 
-const tools = getItems('tool');
-const courses = getItems('course');
-const latestPubs = latest(3);
-const activeProjects = projects.filter((p) => p.status === 'active');
+const selected = getSelected(5);
 
-const appointments = [`${profile.title}, ${profile.affiliation}`, profile.affiliation_secondary].filter(
-  (a): a is string => Boolean(a)
-);
-
-const heroLinks = [
-  { label: 'ORCID', href: profile.socials.orcid, external: true },
-  { label: 'GitHub', href: profile.socials.github, external: true },
-  { label: 'LinkedIn', href: profile.socials.linkedin, external: true },
-  { label: 'Google Scholar', href: profile.socials.scholar, external: true },
-  { label: 'CV', href: '/about/', external: false }
+const iconLinks = [
+  { label: 'ORCID', href: profile.socials.orcid, icon: 'lucide:badge-check' },
+  { label: 'Google Scholar', href: profile.socials.scholar, icon: 'lucide:graduation-cap' },
+  { label: 'GitHub', href: profile.socials.github, icon: 'lucide:github' },
+  { label: 'LinkedIn', href: profile.socials.linkedin, icon: 'lucide:linkedin' }
 ].filter((l) => l.href);
 
-const evidence = [
-  { value: countArticles(), label: 'Journal articles', href: '/research/' },
-  { value: countConference(), label: 'Conference abstracts', href: '/research/' },
-  { value: tools.length, label: 'Software tools', href: '/tools/' },
-  { value: courses.length, label: 'Courses', href: '/courses/' }
-];
+const [emailUser, emailDomain] = profile.socials.email.split('@');
 
-function courseMeta(item: (typeof courses)[number]): string {
-  const c = item.course;
-  if (!c) return '';
-  return [c.level, c.duration && c.duration !== 'TBC' ? c.duration : undefined].filter(Boolean).join(' · ');
-}
-
-function toolMeta(item: (typeof tools)[number]): string {
-  return item.label ?? '';
-}
 ---
 
 <Base title="Home">
-  <Hero
-    headline={profile.name}
-    kicker={profile.descriptor}
-    appointments={appointments}
-    paragraphs={profile.statement_short}
-    links={heroLinks}
-  >
-    <Fragment slot="aside">
-      <div class="mx-auto max-w-xs rounded-3xl border border-line bg-white p-5 text-center shadow-sm dark:bg-[#111A2E] dark:border-[#233049]">
-        <img src="/photo-512.jpg" width="512" height="512" alt="Sufyan Suleman" class="mx-auto h-32 w-32 rounded-full object-cover" />
-        <p class="mt-4 font-semibold text-primary dark:text-white">{profile.title}</p>
-        <p class="text-xs text-muted">{profile.affiliation}</p>
-        {profile.affiliation_secondary && <p class="text-xs text-muted">{profile.affiliation_secondary}</p>}
-        <div class="mt-4 flex flex-wrap justify-center gap-2">
-          {profile.interests.slice(0, 5).map((interest) => <Badge>{interest}</Badge>)}
-        </div>
+  <section class="container-x py-20">
+    <div class="grid gap-10 lg:grid-cols-[240px_1fr] lg:items-start">
+      <img
+        src="/photo-1024.jpg"
+        width="1024"
+        height="1024"
+        alt="Sufyan Suleman"
+        class="h-[240px] w-[240px] rounded-full border border-line object-cover dark:border-[#233049]"
+      />
+      <div>
+        <h1 class="text-3xl font-semibold tracking-tight text-primary dark:text-white sm:text-4xl lg:text-5xl">{profile.name}</h1>
+        <p class="mt-3 text-lg text-muted">{profile.title}</p>
+        <p class="text-sm text-muted">{profile.affiliation}</p>
+        {profile.affiliation_secondary && <p class="text-sm text-muted">{profile.affiliation_secondary}</p>}
+        <p class="mt-6 max-w-2xl text-base text-ink dark:text-[#E5EAF2]">{profile.bio_short}</p>
+        <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          {iconLinks.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover">
+                <Icon name={l.icon} class="h-4 w-4" />
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="#"
+              class="js-mailto inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+              data-user={emailUser}
+              data-domain={emailDomain}
+              data-subject="Hello from your website"
+            >
+              <Icon name="lucide:mail" class="h-4 w-4" />
+              Email
+            </a>
+          </li>
+        </ul>
       </div>
-    </Fragment>
-  </Hero>
-
-  <section class="container-x pt-4 pb-4">
-    <ul class="grid grid-cols-2 overflow-hidden rounded-2xl border border-line dark:border-[#233049] lg:grid-cols-4">
-      {evidence.map((e, i) => (
-        <li class:list={[
-          'border-line dark:border-[#233049]',
-          i % 2 === 0 ? 'border-r' : '',
-          i < 2 ? 'border-b lg:border-b-0' : '',
-          i < 3 ? 'lg:border-r' : 'lg:border-r-0'
-        ]}>
-          <a href={e.href} class="group block px-6 py-6 text-center transition hover:bg-surface dark:hover:bg-[#111A2E]">
-            <span class="block text-4xl font-semibold tracking-tight text-primary group-hover:text-accent dark:text-white">{e.value}</span>
-            <span class="mt-1 block text-sm text-muted">{e.label}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    </div>
   </section>
 
-  <section class="container-x py-16">
-    <SectionHeader title="Research" />
-    <div class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-      {profile.research_themes.map((t) => (
-        <div>
-          <p class="font-semibold text-primary dark:text-white">{t.name}</p>
-          <p class="mt-1 text-sm text-muted">{t.blurb}</p>
-        </div>
-      ))}
-    </div>
-
-    {activeProjects.length > 0 && (
-      <div class="mt-10 space-y-4">
-        {activeProjects.map((p) => (
-          <a href={`/research/#${p.slug}`} class="group block rounded-2xl border border-line bg-white p-6 transition hover:border-accent dark:bg-[#111A2E] dark:border-[#233049]">
-            <p class="text-xs font-semibold uppercase tracking-wide text-accent">Current project</p>
-            <h3 class="mt-2 text-lg font-semibold text-primary group-hover:text-accent dark:text-white">{p.title}</h3>
-            <p class="mt-2 text-sm text-muted">{p.summary}</p>
+  <section class="container-x pb-16">
+    <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Research</h2>
+    <div class="mt-8">
+      <div class="grid gap-6 sm:grid-cols-2">
+        {profile.research_areas.map((a) => (
+          <a
+            href={`/research/#${a.slug}`}
+            class="group flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md dark:border-[#233049] dark:bg-[#111A2E]"
+          >
+            <h3 class="text-lg font-semibold text-primary dark:text-white">{a.name}</h3>
+            <p class="text-sm text-muted">{a.blurb}</p>
+            <span class="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent group-hover:text-accent-hover">
+              Explore <Icon name="lucide:arrow-right" class="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </span>
           </a>
         ))}
       </div>
-    )}
+    </div>
+  </section>
 
-    <h3 class="mt-12 text-lg font-semibold text-primary dark:text-white">Latest publications</h3>
-    <ul class="mt-2">
-      {latestPubs.map((pub) => <PubItem pub={pub} compact />)}
+  <section class="container-x pb-20">
+    <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Selected publications</h2>
+    <ul class="mt-6">
+      {selected.map((pub) => <PubItem pub={pub} compact />)}
     </ul>
     <div class="mt-6">
-      <ButtonLink href="/research/" variant="ghost">All publications</ButtonLink>
-    </div>
-  </section>
-
-  <section class="container-x py-16">
-    <SectionHeader title="Software" lede="Written because I needed them, then released so others could use them." />
-    <div class="mt-10">
-      <CardGrid>
-        {tools.map((item) => (
-          <Card title={item.title} description={item.tagline} href={`/tools/${item.urlSlug}/`} icon={item.icon} meta={toolMeta(item)}>
-            <Cover item={item} slot="cover" />
-          </Card>
-        ))}
-      </CardGrid>
-    </div>
-    <div class="mt-6">
-      <ButtonLink href="/tools/" variant="ghost">All software</ButtonLink>
-    </div>
-  </section>
-
-  <section class="container-x py-16">
-    <SectionHeader title="Teaching" lede="Self-paced courses for researchers and statistical programmers." />
-    <div class="mt-10">
-      <CardGrid>
-        {courses.map((item) => (
-          <Card title={item.title} description={item.tagline} href={`/courses/${item.urlSlug}/`} icon={item.icon} meta={courseMeta(item)}>
-            <Cover item={item} slot="cover" />
-          </Card>
-        ))}
-      </CardGrid>
-    </div>
-    <div class="mt-6">
-      <ButtonLink href="/courses/" variant="ghost">All courses</ButtonLink>
-    </div>
-  </section>
-
-
-  <section class="container-x py-16">
-    <SectionHeader title="Writing" />
-    <blockquote class="mt-8 max-w-2xl border-l-2 border-accent pl-6 text-xl font-medium leading-snug text-primary dark:text-white">
-      {profile.statement_aside}
-    </blockquote>
-    <div class="mt-6">
-      <ButtonLink href="/writing/" variant="ghost">Essays and books</ButtonLink>
+      <ButtonLink href="/publications/" variant="ghost">All publications</ButtonLink>
     </div>
   </section>
 
   <VisitorCount />
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.js-mailto:not([data-bound])').forEach((a) => {
+    a.dataset.bound = 'true';
+    const { user, domain, subject } = a.dataset;
+    if (user && domain) a.href = `mailto:${user}@${domain}?subject=${encodeURIComponent(subject ?? '')}`;
+  });
+</script>

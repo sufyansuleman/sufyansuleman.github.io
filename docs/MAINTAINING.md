@@ -39,34 +39,31 @@ The weekly deploy also refreshes publications automatically.
 appears on the site and in which category; a repo not listed here never appears). Give it a
 `cover:` block (`what`, `audience`, `keyword`, `motif`) for the generated card graphic, then create
 `src/content/<tools|courses>/<slug>.mdx` with the long-form text (frontmatter `slug` must be
-the lower-case slug). Run `npm run fetch:github` to pull description and dates. Set `featured: true`
-on at most three tools to show them on the Home page.
+the lower-case slug). Run `npm run fetch:github` to pull description and dates.
 
 **A hand-made banner for a detail page.** Drop `public/covers/<slug>.jpg` (16:9, under 300 KB).
 It replaces the generated cover on that item's detail page only.
 
-**CV and About timeline.** Both come from `src/data/cv.yml`. `npm run cv:pdf` builds a PDF locally if one is needed; it is not linked from the site.
+**CV page.** Comes from `src/data/cv.yml` and the bios in `profile.yml`. `npm run cv:pdf` writes `public/cv.pdf` locally; the "Download CV (PDF)" button appears on `/cv/` only when that file exists (it is git-ignored, so it is not deployed by CI).
 
-**Bio, interests, research themes, socials, analytics code.** `src/data/profile.yml`.
+**Bios, research areas, socials, analytics code.** `src/data/profile.yml`.
 
-**Projects page.** `src/data/projects.yml`.
+**Research page.** `src/data/projects.yml` holds the projects; `research_areas` in `profile.yml` groups them (each area lists project slugs, and the `collaborations` entry renders under the `rare-disease` area). Projects in no area appear under "Earlier work".
 
-**Home page identity.** `descriptor` (the accent line under the name) and `statement_short` (two paragraphs) in `profile.yml`. The long narrative fields (`hero_lead`, `hero_paragraphs`, `statement_paragraphs`, `values`) now render on About under "Why I do this".
+**Home page.** Name, title, affiliations and `bio_short` from `profile.yml`; `bio_long` renders on the CV page. Research cards come from `research_areas`. "Selected publications" uses a `selected:` list of ids in `publications.yml` if present, otherwise the 5 newest journal articles.
 
-**Outputs page.** `/outputs/` is assembled by `src/lib/outputs.ts` from publications (ORCID), Zenodo archives not already a catalog item, catalog items (tool = Software, course, dataset). Essays and books are deliberately left out and appear on the Writing page only. `?type=dataset` preselects a filter.
+**Publications page.** `/publications/` lists journal articles (by year) and conference abstracts from ORCID via `src/lib/publications.ts`. Zenodo archives appear at the bottom of `/tools/`. Essays and books appear on the Writing page only (linked from the footer).
 
 **Linking a project to its outputs.** In `projects.yml`, `related` takes DOIs (or `orcid:<put-code>` ids) under `publications`, and catalog slugs under `tools`, `courses` and `datasets`. Research shows them under "Outputs from this project", and the tool and course pages show "Part of the research project" automatically.
 
-**Academic journey article.** `src/content/pages/journey.mdx`.
-
 **Visitor counter.** Set `analytics.goatcounter` in `profile.yml` to your GoatCounter site code.
-The Home page block and the tracking script stay hidden until it is set.
+The tracking script is omitted until it is set.
 
 ## Layout of the code
 
 - `src/pages/` one file per route; `[slug].astro` files build the detail pages.
-- `src/components/` Nav, Footer, Hero, Card, Cover (generated SVG card graphics), PubItem,
-  Timeline, CallToAction, VisitorCount.
+- `src/components/` Nav, Footer, Card, ProjectCard, Cover (generated SVG card graphics), PubItem,
+  SectionHeader, MailLine.
 - `src/lib/` loaders: `data.ts` (profile, cv, projects), `catalog.ts`, `publications.ts`.
 - `src/styles/global.css` colour and font tokens, dark-mode overrides.
 - `scripts/` fetchers, screenshots, cover optimiser, `cv.typ` (Typst CV), `og-image.mjs`,

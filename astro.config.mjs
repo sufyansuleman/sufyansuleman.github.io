@@ -12,13 +12,14 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   redirects: {
-    '/cv/': '/about/',
-    '/publications/': '/research/',
+    '/outputs/': '/publications/',
+    '/about/': '/cv/',
+    '/capabilities/': '/research/',
     '/projects/': '/research/',
     '/essays/': '/writing/',
     '/books/': '/writing/',
-    '/contact/': '/about/',
-    '/about/journey/': '/about/'
+    '/contact/': '/cv/',
+    '/about/journey/': '/cv/'
   },
 
   vite: {

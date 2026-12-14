@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import MailLine from '../components/MailLine.astro';
 import { getCollection } from 'astro:content';
 
 const allEssays = await getCollection('essays', (entry) => entry.data.status !== 'draft');
@@ -14,7 +13,7 @@ function monthYear(date: string) {
 
 <Base title="Writing">
   <section class="container-x py-20">
-    <SectionHeader
+    <SectionHeader page
       title="Writing"
       lede="Writing on this page is a hobby of mine."
     />
@@ -56,8 +55,5 @@ function monthYear(date: string) {
       </div>
     </div>
 
-    <div class="mt-12 max-w-3xl">
-      <MailLine text="Want to discuss any of this?" subject="Writing" />
-    </div>
   </section>
 </Base>

@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Badge from '../components/Badge.astro';
 import ButtonLink from '../components/ButtonLink.astro';
 import { Icon } from 'astro-icon/components';
-import WorkWithMe from '../components/WorkWithMe.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import { existsSync } from 'node:fs';
 import { profile, cv } from '../lib/data';
+
+// The PDF is built locally (npm run cv:pdf, output to public/cv.pdf); the button only appears once it exists.
+const hasPdf = existsSync('public/cv.pdf');
 
 const socials = [
   { label: 'GitHub', href: profile.socials.github, icon: 'lucide:github' },
@@ -21,32 +22,22 @@ const bioParagraphs = profile.bio_long.trim().split(/\n\s*\n/);
 const currentPositions = cv.positions.filter((p) => p.end === 'present');
 const pastPositions = cv.positions.filter((p) => p.end !== 'present');
 
-const skillLabels: Record<string, string> = {
-  programming: 'Programming',
-  genetics_tools: 'Genetics tools',
-  statistics: 'Statistics',
-  data_resources: 'Data resources',
-  infrastructure: 'Infrastructure',
-  laboratory: 'Laboratory'
-};
-const skillGroups = Object.entries(cv.skills).map(([key, values]) => ({ label: skillLabels[key] ?? key, values }));
-
 const sections = [
-  { id: 'why-i-do-this', label: 'Why I do this' },
+  { id: 'biography', label: 'Biography' },
   { id: 'current-position', label: 'Current position' },
   { id: 'education', label: 'Education' },
   { id: 'research-experience', label: 'Research experience' },
-  { id: 'teaching', label: 'Teaching' },
+  { id: 'grants', label: 'Grants' },
+  { id: 'teaching', label: 'Teaching and supervision' },
   { id: 'consortia', label: 'Consortia' },
-  { id: 'talks', label: 'Posters' },
-  { id: 'awards', label: 'Awards and memberships' },
-  { id: 'certifications', label: 'Certifications and training' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'talks', label: 'Talks and posters' },
+  { id: 'service', label: 'Service and memberships' },
+  { id: 'awards', label: 'Awards' },
   { id: 'languages', label: 'Languages' }
 ];
 ---
 
-<Base title="About" description={profile.bio_short}>
+<Base title="CV" description={profile.bio_short}>
   <section class="container-x py-20">
     <div class="grid gap-10 lg:grid-cols-[240px_1fr] lg:items-start">
       <img
@@ -80,23 +71,34 @@ const sections = [
           </p>
         )}
 
-        <div class="prose-tight mt-6 space-y-4 text-ink dark:text-[#E5EAF2]">
-          {bioParagraphs.map((p) => <p>{p}</p>)}
-        </div>
+        <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover">
+                <Icon name={s.icon} class="h-4 w-4" />
+                {s.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="#"
+              class="js-mailto inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+              data-user={emailUser}
+              data-domain={emailDomain}
+              data-subject="Hello from your website"
+            >
+              <Icon name="lucide:mail" class="h-4 w-4" />
+              Email
+            </a>
+          </li>
+        </ul>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <ButtonLink href={profile.socials.orcid} variant="secondary" icon="lucide:badge-check" external>ORCID</ButtonLink>
-          <a
-            href="#"
-            class="js-mailto inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
-            data-user={emailUser}
-            data-domain={emailDomain}
-            data-subject="Hello from your website"
-          >
-            <Icon name="lucide:mail" class="h-4 w-4" />
-            Email
-          </a>
-        </div>
+        {hasPdf && (
+          <div class="mt-6">
+            <ButtonLink href="/cv.pdf" variant="secondary" icon="lucide:download">Download CV (PDF)</ButtonLink>
+          </div>
+        )}
       </div>
     </div>
 
@@ -133,26 +135,15 @@ const sections = [
       </nav>
 
       <div class="min-w-0 space-y-12 text-sm leading-relaxed">
-        <section id="why-i-do-this">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Why I do this</h2>
-          <p class="mt-4 text-base font-semibold text-ink dark:text-white">{profile.hero_lead}</p>
-          <div class="mt-3 space-y-4 text-ink dark:text-[#E5EAF2]">
-            {profile.hero_paragraphs.map((t) => <p>{t}</p>)}
-            {profile.statement_paragraphs.map((t) => <p>{t}</p>)}
+        <section id="biography">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Biography</h2>
+          <div class="mt-4 space-y-4 text-ink dark:text-[#E5EAF2]">
+            {bioParagraphs.map((p) => <p>{p}</p>)}
           </div>
-          <p class="mt-6 text-xs font-semibold uppercase tracking-wide text-muted">{profile.values_title}</p>
-          <ul class="mt-3 space-y-2">
-            {profile.values.map((v) => (
-              <li class="flex gap-3 text-ink dark:text-[#E5EAF2]">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
-                <span>{v}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="current-position">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Current position</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Current position</h2>
           <div class="mt-4 space-y-4">
             {currentPositions.map((p) => (
               <div>
@@ -170,20 +161,23 @@ const sections = [
         </section>
 
         <section id="education">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Education</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Education</h2>
           <div class="mt-4 space-y-4">
             {cv.education.map((e) => (
               <div>
                 <p class="font-semibold text-ink dark:text-white">{e.degree}, {e.field}</p>
                 <p class="text-muted">{e.institution} · {e.location} · {e.start} - {e.end}</p>
                 {e.thesis && <p class="mt-1 text-muted">Thesis: {e.thesis}</p>}
+                {e.supervisors && <p class="text-muted">Supervisors: {e.supervisors}</p>}
+                {e.defended && <p class="text-muted">Defended {e.defended}</p>}
+                {e.note && <p class="text-muted">{e.note}</p>}
               </div>
             ))}
           </div>
         </section>
 
         <section id="research-experience">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Research experience</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Research experience</h2>
           <div class="mt-4 space-y-4">
             {pastPositions.map((p) => (
               <div>
@@ -200,28 +194,37 @@ const sections = [
           </div>
         </section>
 
+        <section id="grants">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Grants</h2>
+          <ul class="mt-4 space-y-2">
+            {cv.grants.map((g) => (
+              <li>
+                <span class="font-semibold text-ink dark:text-white">{g.title}</span>
+                <span class="text-muted">, {g.funder}{g.amount ? `, ${g.amount}` : ''}, {g.period}</span>
+                {g.note && <p class="text-muted">{g.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="teaching">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Teaching</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Teaching and supervision</h2>
           <ul class="mt-4 space-y-2">
             {cv.teaching.map((t) => (
               <li>
                 <span class="font-semibold text-ink dark:text-white">{t.title}</span>
-               <span class="text-muted">, {t.role} · {t.org} · {t.period}</span>
-                {t.note && <p class="text-muted">{t.note}</p>}
+                <span class="text-muted">, {t.role} · {t.org} · {t.period}</span>
               </li>
             ))}
+            {cv.supervision.map((s) => (
+              <li class="text-ink dark:text-white">{s.text}<span class="text-muted"> {s.org}.</span></li>
+            ))}
           </ul>
-          {cv.supervision.length > 0 && (
-            <ul class="mt-4 space-y-1">
-              {cv.supervision.map((s) => (
-                <li class="text-ink dark:text-white">Supervised {s.count} {s.level}<span class="text-muted">, {s.org}, {s.period}</span></li>
-              ))}
-            </ul>
-          )}
+          <p class="mt-4"><a href="/courses/" class="text-accent hover:text-accent-hover">Courses and teaching</a></p>
         </section>
 
         <section id="consortia">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Consortia</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Consortia</h2>
           <ul class="mt-4 space-y-2">
             {cv.consortia.map((c) => (
               <li>
@@ -234,124 +237,52 @@ const sections = [
         </section>
 
         <section id="talks">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Posters</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Talks and posters</h2>
           <ul class="mt-4 space-y-1">
             {cv.talks.map((t) => (
-              <li class="text-ink dark:text-white">{t.title}<span class="text-muted">, {t.venue}, {t.year}{t.type.includes('upcoming') ? ' (upcoming)' : ''}</span></li>
+              <li class="text-ink dark:text-white">{t.title}<span class="text-muted">, {t.venue}, {t.year} ({t.type})</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="service">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Service and memberships</h2>
+          <ul class="mt-4 space-y-1">
+            {cv.service.map((v) => (
+              <li class="text-ink dark:text-white">{v.title}<span class="text-muted">, {v.org}, {v.period}{v.note ? `. ${v.note}` : ''}</span></li>
+            ))}
+            {cv.memberships.map((m) => (
+              <li class="text-ink dark:text-white">{m.name}<span class="text-muted">, member since {m.since}</span></li>
             ))}
           </ul>
         </section>
 
         <section id="awards">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Awards and memberships</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Awards</h2>
           <ul class="mt-4 space-y-1">
             {cv.awards.map((a) => (
               <li class="text-ink dark:text-white">{a.title}<span class="text-muted">, {a.org}, {a.period}</span></li>
             ))}
-            {cv.memberships.map((m) => (
-              <li class="text-ink dark:text-white">{m.name}<span class="text-muted">, since {m.since}</span></li>
-            ))}
           </ul>
-        </section>
-
-        <section id="certifications">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Certifications and training</h2>
-          <ul class="mt-4 space-y-1">
-            {cv.certifications.map((c) => (
-              <li class="text-ink dark:text-white">{c.name}<span class="text-muted">, {c.issuer}{c.year ? `, ${c.year}` : ''}</span></li>
-            ))}
-            {cv.training.map((t) => (
-              <li class="text-ink dark:text-white">{t.name}<span class="text-muted">, {t.org}, {t.year}</span></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="skills">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Skills</h2>
-          <div class="mt-4 space-y-4">
-            {skillGroups.map((g) => (
-              <div>
-                <p class="text-sm font-semibold text-ink dark:text-white">{g.label}</p>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {g.values.map((v) => <Badge>{v}</Badge>)}
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section id="languages">
-          <h2 class="text-xl font-semibold text-primary dark:text-white">Languages</h2>
-          <div class="mt-4 flex flex-wrap gap-4">
-            {cv.languages.map((l) => (
-              <span class="text-ink dark:text-white"><strong class="font-semibold">{l.language}</strong>, {l.level}</span>
-            ))}
-          </div>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Languages</h2>
+          <p class="mt-4 text-ink dark:text-white">{cv.languages.map((l) => `${l.language} (${l.level.toLowerCase()})`).join(', ')}</p>
         </section>
+
       </div>
     </div>
   </section>
 
-  <section id="work-with-me" class="border-t border-line py-14 dark:border-[#233049]">
-    <div class="container-x">
-      <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white">Work with me</h2>
-      <p class="mt-3 max-w-2xl text-muted">I can help with statistical analysis of human genetic and clinical data, from large cohorts to the functional experiments that test what an association means.</p>
-      <div class="mt-5">
-        <ButtonLink href="/capabilities/" variant="secondary">See capabilities</ButtonLink>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="border-t border-line bg-surface py-20 dark:bg-[#111A2E] dark:border-[#233049]">
-    <div class="container-x">
-      <SectionHeader title="Contact" lede="Reach out about collaborations, research tools, or courses." />
-
-      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(18rem,24rem)_1fr]">
-        <ul class="space-y-4">
-          <li>
-            <a
-              id="email-link"
-              href="#"
-              data-user={emailUser}
-              data-domain={emailDomain}
-              class="flex items-center gap-3 text-ink hover:text-accent dark:text-[#E5EAF2]"
-            >
-              <Icon name="lucide:mail" class="h-5 w-5" />
-              <span id="email-label">Email</span>
-            </a>
-          </li>
-          {socials.map((s) => (
-            <li>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-ink hover:text-accent dark:text-[#E5EAF2]">
-                <Icon name={s.icon} class="h-5 w-5" />
-                <span>{s.label}</span>
-              </a>
-            </li>
-          ))}
-          <li class="flex items-center gap-3 text-ink dark:text-[#E5EAF2]">
-            <Icon name="lucide:map-pin" class="h-5 w-5" />
-            <span>{profile.location}</span>
-          </li>
-          <li class="pt-2 text-sm text-muted">Email is the fastest way to reach me.</li>
-        </ul>
-
-        <div>
-          <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">How I can help</h3>
-          <WorkWithMe compact />
-        </div>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <script>
-  const link = document.getElementById('email-link') as HTMLAnchorElement | null;
-  const label = document.getElementById('email-label');
-  if (link && label) {
-    const address = `${link.dataset.user ?? ''}@${link.dataset.domain ?? ''}`;
-    link.href = `mailto:${address}`;
-    label.textContent = address;
-  }
+  document.querySelectorAll<HTMLAnchorElement>('a.js-mailto:not([data-bound])').forEach((a) => {
+    a.dataset.bound = 'true';
+    const { user, domain, subject } = a.dataset;
+    if (user && domain) a.href = `mailto:${user}@${domain}${subject ? '?subject=' + encodeURIComponent(subject) : ''}`;
+  });
 
   document.querySelectorAll<HTMLAnchorElement>('a.js-reveal').forEach((a) => {
     const user = a.dataset.user ?? '';

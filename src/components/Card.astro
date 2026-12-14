@@ -9,9 +9,11 @@ interface Props {
   icon?: string;
   tags?: string[];
   meta?: string;
+  // No cover band: compact text card.
+  compact?: boolean;
 }
 
-const { title, description, href, image, icon = 'lucide:sparkles', tags, meta } = Astro.props;
+const { title, description, href, image, icon = 'lucide:sparkles', tags, meta, compact = false } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
@@ -21,7 +23,7 @@ const Tag = href ? 'a' : 'div';
     'group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#111A2E] dark:border-[#233049]'
   ]}
 >
-  {Astro.slots.has('cover') ? (
+  {compact ? null : Astro.slots.has('cover') ? (
     <div class="h-40 w-full overflow-hidden">
       <slot name="cover" />
     </div>

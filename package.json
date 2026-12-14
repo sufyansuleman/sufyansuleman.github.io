@@ -16,7 +16,7 @@
     "screenshots": "node scripts/screenshots.mjs",
     "covers:optimise": "node scripts/optimise-covers.mjs",
     "book:import": "node scripts/import-book.mjs",
-    "cv:pdf": "quarto typst compile --root . scripts/cv.typ cv.pdf",
+    "cv:pdf": "typst compile --root . scripts/cv.typ public/cv.pdf || quarto typst compile --root . scripts/cv.typ public/cv.pdf",
     "og": "node scripts/og-image.mjs"
   },
   "dependencies": {

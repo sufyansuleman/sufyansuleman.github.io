@@ -1,158 +1,171 @@
 // CV PDF, generated from the same data sources as src/pages/cv.astro.
-// Compile with: quarto typst compile scripts/cv.typ public/cv.pdf
+// Compile with: typst compile --root . scripts/cv.typ public/cv.pdf
+// (or: quarto typst compile --root . scripts/cv.typ public/cv.pdf)
 
 #let profile = yaml("../src/data/profile.yml")
 #let cv = yaml("../src/data/cv.yml")
+#let pubcfg = yaml("../src/data/publications.yml")
 #let works = json("../src/data/generated/works.json")
 
+#let navy = rgb("#0B2545")
+#let muted = rgb("#64748B")
+
 #set page(paper: "a4", margin: (x: 2cm, y: 1.8cm))
-#set text(font: ("Inter", "Libertinus Serif"), size: 9.5pt, lang: "en")
+#set text(font: "Libertinus Serif", size: 9.5pt, lang: "en")
 #set par(justify: false, leading: 0.55em)
+#set list(marker: [•], body-indent: 0.5em)
+#show link: set text(fill: navy)
 #show heading.where(level: 1): it => [
-  #set text(size: 13pt, weight: "bold", fill: rgb("#0B2545"))
-  #v(0.6em)
+  #set text(size: 12.5pt, weight: "bold", fill: navy)
+  #v(0.7em)
   #it.body
-  #v(0.2em)
-  #line(length: 100%, stroke: 0.5pt + rgb("#0B2545"))
+  #v(0.1em)
+  #line(length: 100%, stroke: 0.5pt + navy)
   #v(0.2em)
 ]
-#show heading.where(level: 2): it => [
-  #set text(size: 10pt, weight: "bold")
-  #v(0.4em)
-  #it.body
+
+#let months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+#let fmt-date(d) = {
+  if d == "present" { return "present" }
+  let parts = d.split("-")
+  if parts.len() == 2 { months.at(int(parts.at(1)) - 1) + " " + parts.at(0) } else { d }
+}
+#let get(d, k) = d.at(k, default: none)
+#let entry(head, sub, body: none) = block(breakable: false, spacing: 0.9em)[
+  #head \
+  #if sub != none [#text(fill: muted)[#sub]]
+  #if body != none [#parbreak()#body]
 ]
 
 // -- Header -----------------------------------------------------------
 #align(center)[
-  #text(size: 18pt, weight: "bold", fill: rgb("#0B2545"))[#profile.name] \
+  #text(size: 19pt, weight: "bold", fill: navy)[#profile.name] \
+  #v(0.1em)
   #text(size: 11pt)[#profile.title] \
-  #text(size: 9.5pt, fill: rgb("#64748B"))[
-    #profile.affiliation
-    #if "affiliation_secondary" in profile and profile.affiliation_secondary != none [ \ #profile.affiliation_secondary ]
+  #text(size: 9.5pt, fill: muted)[
+    #profile.affiliation \
+    #profile.affiliation_secondary
   ] \
+  #v(0.2em)
   #text(size: 9pt)[
-    #profile.location
-    #if profile.socials.email != none and profile.socials.email != "" [ · #profile.socials.email ]
-    #if profile.socials.orcid != none and profile.socials.orcid != "" [ · #link(profile.socials.orcid)[ORCID] ]
-    #if profile.socials.github != none and profile.socials.github != "" [ · #link(profile.socials.github)[GitHub] ]
-    #if profile.socials.linkedin != none and profile.socials.linkedin != "" [ · #link(profile.socials.linkedin)[LinkedIn] ]
+    #link("mailto:" + profile.socials.email)[#profile.socials.email]
+    · #link("https://sufyansuleman.github.io/")[sufyansuleman.github.io]
+    · #link(profile.socials.orcid)[ORCID 0000-0001-6612-6915]
+    #if profile.socials.scholar != none and profile.socials.scholar != "" [· #link(profile.socials.scholar)[Google Scholar]]
   ]
 ]
 
-#v(0.4em)
+// -- Profile -----------------------------------------------------------
+= Profile
+#profile.bio_short
 
-// -- Current position ---------------------------------------------------
-= Current position
-#for p in cv.positions.filter(p => p.end == "present") [
-  == #p.title, #p.org
-  #text(fill: rgb("#64748B"))[#p.location · #p.start - Present]
-  #if "summary" in p and p.summary != none [
-    #par()[#p.summary]
-  ]
-  #if "highlights" in p and p.highlights != none [
-    #list(..p.highlights.map(h => [#h]))
-  ]
+// -- Positions -----------------------------------------------------------
+= Positions
+#for p in cv.positions [
+  #entry(
+    [*#p.title*, #p.org],
+    [#p.location · #fmt-date(p.start) to #fmt-date(p.end)],
+    body: if get(p, "highlights") != none { list(..p.highlights.map(h => [#h])) } else { none },
+  )
 ]
 
-// -- Education ------------------------------------------------------------
+// -- Education -----------------------------------------------------------
 = Education
 #for e in cv.education [
-  == #e.degree, #e.field
-  #text(fill: rgb("#64748B"))[#e.institution · #e.location · #e.start - #e.end]
-  #if "thesis" in e and e.thesis != none [
-    #par()[Thesis: #e.thesis]
-  ]
-  #if "funding" in e and e.funding != none [
-    #par()[Funding: #e.funding]
-  ]
+  #entry(
+    [*#e.degree, #e.field*],
+    [#e.institution · #e.location · #fmt-date(e.start) to #fmt-date(e.end)],
+    body: [
+      #if get(e, "thesis") != none [Thesis: #e.thesis. ]
+      #if get(e, "supervisors") != none [Supervisors: #e.supervisors. ]
+      #if get(e, "defended") != none [Defended #e.defended. ]
+      #if get(e, "note") != none [#e.note]
+    ],
+  )
 ]
 
-// -- Research experience --------------------------------------------------
-= Research experience
-#for p in cv.positions.filter(p => p.end != "present") [
-  == #p.title, #p.org
-  #text(fill: rgb("#64748B"))[#p.location · #p.start - #p.end]
-  #if "summary" in p and p.summary != none [
-    #par()[#p.summary]
-  ]
-  #if "highlights" in p and p.highlights != none [
-    #list(..p.highlights.map(h => [#h]))
-  ]
+// -- Grants -----------------------------------------------------------
+= Grants
+#list(..cv.grants.map(g => [
+  #g.title, #g.funder#if get(g, "amount") != none [, #g.amount], #g.period.
+  #if get(g, "note") != none [#g.note]
+]))
+
+// -- Awards -----------------------------------------------------------
+= Awards
+#list(..cv.awards.map(a => [#a.title, #a.org, #a.period]))
+
+// -- Teaching and supervision -----------------------------------------------
+= Teaching and supervision
+#for t in cv.teaching [
+  #entry(
+    [*#t.title*],
+    [#t.role · #t.org · #t.period],
+    body: if get(t, "note") != none { t.note } else { none },
+  )
 ]
+#list(..cv.supervision.map(s => [#s.text #s.org.]))
 
 // -- Publications -----------------------------------------------------------
 = Publications
 
-#let peer-reviewed = works.publications.filter(p => p.type == "journal-article")
-#let by-year = peer-reviewed.fold((:), (acc, p) => {
-  let y = str(p.year)
-  acc.insert(y, acc.at(y, default: ()) + (p,))
-  acc
-})
-#let sorted-years = by-year.keys().sorted(key: y => -int(y))
+#let excluded = pubcfg.exclude
+#let ov(id) = pubcfg.entries.at(id, default: (:))
+#let kind(p) = ov(p.id).at("type", default: p.type)
+#let articles = (
+  works.publications
+    .filter(p => p.id not in excluded)
+    .filter(p => kind(p) == "journal-article" and not p.title.starts-with("Abstract "))
+    .sorted(key: p => (-p.year, p.title))
+)
+#let first-author = articles.filter(p => p.authors.len() > 0 and p.authors.at(0).is_self)
 
-#for y in sorted-years [
-  == #y
-  #list(..by-year.at(y).map(p => [
-    #p.title#if p.journal != none [, #emph(p.journal)]#if p.doi != none [ · #link("https://doi.org/" + p.doi)[DOI]]
-  ]))
-]
+#text(fill: muted)[#articles.len() journal articles, #first-author.len() as first author]
 
-#if cv.manuscripts_in_preparation.len() > 0 [
-  == Manuscripts in preparation
-  #list(..cv.manuscripts_in_preparation.map(m => [#m.title (#m.role, #m.year)]))
-]
+#let author-line(authors) = {
+  let fmt(a) = if a.is_self { strong(a.name) } else { a.name }
+  if authors.len() <= 10 {
+    authors.map(fmt).join(", ")
+  } else {
+    let head = authors.slice(0, 3).map(fmt).join(", ")
+    let self-pos = authors.position(a => a.is_self)
+    if self-pos != none and self-pos >= 3 { [#head, …, #strong(authors.at(self-pos).name)] } else { [#head, et al] }
+  }
+}
 
-#if cv.talks.len() > 0 [
-  == Talks
-  #list(..cv.talks.map(t => [#t.title, #t.venue, #t.year (#t.type)]))
+#for p in articles [
+  #block(breakable: false, spacing: 0.8em)[
+    #author-line(p.authors)#if p.authors.len() > 0 [.] #p.title. #emph(ov(p.id).at("journal", default: p.journal)), #p.year.#if p.doi != none [ #link("https://doi.org/" + p.doi)[doi:#p.doi]]
+  ]
 ]
 
 // -- Software -----------------------------------------------------------
 = Software
 #list(..cv.software.map(s => [
   #strong[#s.name], #s.role
-  #if "platform" in s and s.platform != none [ · #s.platform]
-  #if "note" in s and s.note != none [ · #s.note]
+  #if get(s, "platform") != none [ · #s.platform]
+  #if get(s, "note") != none [ · #s.note]
+  #if get(s, "doi") != none [ · #link("https://doi.org/" + s.doi)[doi:#s.doi]]
 ]))
 
-// -- Teaching -----------------------------------------------------------
-= Teaching
-#list(..cv.teaching.map(t => [
-  #strong[#t.title], #t.role · #t.org · #t.period
-]))
-#if cv.supervision.len() > 0 [
-  #list(..cv.supervision.map(s => [Supervised #s.count #s.level students, #s.org, #s.period]))
-]
+// -- Talks and posters -----------------------------------------------------
+= Talks and posters
+#list(..cv.talks.map(t => [#t.title, #t.venue, #t.year (#t.type)]))
+
+// -- Service and memberships -----------------------------------------------
+= Service and memberships
+#list(
+  ..cv.service.map(v => [#v.title, #v.org, #v.period.#if get(v, "note") != none [ #v.note]]),
+  ..cv.memberships.map(m => [#m.name, member since #m.since]),
+)
 
 // -- Consortia -----------------------------------------------------------
 = Consortia
 #list(..cv.consortia.map(c => [
   #strong[#c.name], #c.role · #c.period
-  #if "outcome" in c and c.outcome != none [ · #c.outcome]
+  #if get(c, "outcome") != none [ · #c.outcome]
 ]))
-
-// -- Awards & memberships -----------------------------------------------
-= Awards & memberships
-#list(
-  ..cv.awards.map(a => [#a.title, #a.org, #a.period]),
-  ..cv.memberships.map(m => [#m.name, since #m.since])
-)
-
-// -- Certifications and training -------------------------------------------
-= Certifications and training
-#list(
-  ..cv.certifications.map(c => [#c.name, #c.issuer#if "year" in c and c.year != none [, #c.year]]),
-  ..cv.training.map(t => [#t.name, #t.org, #t.year])
-)
-
-// -- Skills -----------------------------------------------------------
-= Skills
-#for (key, values) in cv.skills [
-  == #key.replace("_", " ")
-  #par()[#values.join(", ")]
-]
 
 // -- Languages -----------------------------------------------------------
 = Languages
-#par()[#cv.languages.map(l => l.language + " (" + l.level + ")").join(" · ")]
+#cv.languages.map(l => l.language + " (" + lower(l.level) + ")").join(", ")

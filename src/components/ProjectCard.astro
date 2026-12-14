@@ -1,0 +1,123 @@
+---
+import Badge from './Badge.astro';
+import { getPublications, isConference } from '../lib/publications';
+import { getItem } from '../lib/catalog';
+import { pubToOutput, itemHref, type OutputType } from '../lib/outputs';
+import type { Project } from '../lib/data';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const statusLabels: Record<string, string> = {
+  active: 'Active',
+  'in-preparation': 'In preparation',
+  completed: 'Completed'
+};
+
+const periodLabel = project.period.end
+  ? `${project.period.start} - ${project.period.end}`
+  : `${project.period.start} - present`;
+
+const pubById = new Map(getPublications().map((p) => [p.id.toLowerCase(), p]));
+
+type RelatedLink = { label: string; href: string; external: boolean; kind?: string };
+
+const itemLinks = (slugs: string[], type: OutputType): RelatedLink[] =>
+  slugs
+    .map((s) => getItem(s))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .map((item) => ({ label: item.title, ...itemHref(item, type) }));
+
+const pubs = project.related.publications.map((id) => pubById.get(id.toLowerCase()));
+const titleCount = new Map<string, number>();
+pubs.forEach((p) => p && titleCount.set(p.title, (titleCount.get(p.title) ?? 0) + 1));
+const pubLinks: RelatedLink[] = project.related.publications.map((id, i) => {
+  const pub = pubs[i];
+  if (!pub) return { label: id, href: `https://doi.org/${id}`, external: true };
+  const dup = (titleCount.get(pub.title) ?? 0) > 1;
+  const suffix = dup ? ` (${[pub.journal, pub.year].filter(Boolean).join(', ')})` : '';
+  return {
+    label: `${pub.title}${suffix}`,
+    href: pubToOutput(pub).href,
+    external: true,
+    kind: isConference(pub) ? 'Abstract' : 'Paper'
+  };
+});
+
+const contributionLinks: RelatedLink[] = (project.related.contributions ?? []).map((c) => {
+  const pub = pubById.get(c.id.toLowerCase());
+  return {
+    label: pub ? `${c.note}: ${pub.title}` : c.note,
+    href: pub ? pubToOutput(pub).href : `https://doi.org/${c.id}`,
+    external: true
+  };
+});
+
+const links = [
+  { heading: 'Papers', links: pubLinks },
+  { heading: 'Software', links: itemLinks(project.related.tools, 'Software') },
+  { heading: 'Courses', links: itemLinks(project.related.courses, 'Course') },
+  { heading: 'Data', links: itemLinks(project.related.datasets ?? [], 'Dataset') },
+  { heading: 'Consortium contributions', links: contributionLinks }
+].filter((g) => g.links.length > 0);
+
+const visibleMethods = project.methods.slice(0, 6);
+const extraMethods = project.methods.length - visibleMethods.length;
+const visibleOutcomes = project.outcomes.slice(0, 3);
+---
+
+<div
+  id={project.slug}
+  class="flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-line bg-white p-6 dark:bg-[#111A2E] dark:border-[#233049]"
+>
+  <div class="flex items-start justify-between gap-3">
+    <h3 class="text-lg font-semibold text-primary dark:text-white">{project.title}</h3>
+    <Badge variant={project.status === 'active' ? 'accent' : 'neutral'}>{statusLabels[project.status]}</Badge>
+  </div>
+  <p class="text-xs font-medium uppercase tracking-wide text-muted">{periodLabel}</p>
+  <p class="text-sm text-muted">{project.summary}</p>
+  <p class="text-sm text-ink dark:text-[#E5EAF2]"><strong class="font-medium">Role:</strong> {project.role}</p>
+
+  {visibleMethods.length > 0 && (
+    <div class="flex flex-wrap gap-2">
+      {visibleMethods.map((m) => <Badge>{m}</Badge>)}
+      {extraMethods > 0 && <Badge>+{extraMethods}</Badge>}
+    </div>
+  )}
+
+  {visibleOutcomes.length > 0 && (
+    <ul class="list-disc space-y-1 pl-5 text-sm text-muted">
+      {visibleOutcomes.map((o) => <li>{o}</li>)}
+    </ul>
+  )}
+
+  {links.length > 0 && (
+    <div class="border-t border-line pt-3 dark:border-[#233049]">
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted">Outputs from this project</p>
+      <ul class="mt-2 space-y-1">
+        {links.map((g) => g.links.map((l) => (
+          <li class="text-sm">
+            <span class="mr-2 text-xs uppercase tracking-wide text-muted">{l.kind ?? g.heading}</span>
+            <a
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener noreferrer' : undefined}
+              class="text-accent hover:text-accent-hover"
+            >{l.label}</a>
+          </li>
+        )))}
+      </ul>
+    </div>
+  )}
+
+  {project.milestones && project.milestones.length > 0 && (
+    <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-3 text-xs text-muted dark:border-[#233049]">
+      {project.milestones.map((m) => (
+        <span>{m.date} · {m.label}</span>
+      ))}
+    </div>
+  )}
+</div>

@@ -64,7 +64,6 @@ interface RawCatalogItem {
   subcategory?: string;
   course?: CatalogCourse;
   cover?: CatalogCover;
-  cta?: { question?: string; detail?: string };
   label?: string;
 }
 
@@ -86,7 +85,6 @@ export interface CatalogItem {
   subcategory?: string;
   course?: CatalogCourse;
   cover?: CatalogCover;
-  cta?: { question?: string; detail?: string };
   label?: string;
   repo?: RepoInfo;
   description: string;
@@ -119,7 +117,6 @@ const items: CatalogItem[] = catalog.items.map((raw) => {
     subcategory: raw.subcategory,
     course: raw.course,
     cover: raw.cover,
-    cta: raw.cta,
     label: raw.label,
     repo,
     description,

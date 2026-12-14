@@ -6,27 +6,36 @@ positions:
     end: "present"
     summary: "Shared genetic architecture and biological mechanisms of obesity and ADHD."
     highlights:
-      - "GDPR data access applications for UK Biobank and Generation Scotland"
+      - "Lead the analysis of shared genetic architecture between obesity and psychiatric conditions, integrating genome-wide data from 727,000 and 1.6 million individuals."
+      - "Cross-trait meta-analysis, statistical fine-mapping, effector gene prioritisation, polygenic scoring, phenome-wide association analysis and Mendelian randomisation."
   - title: "Visiting Postdoctoral Scholar"
     org: "NNF Center for Genomic Mechanisms of Disease, Broad Institute of MIT and Harvard"
     location: "Cambridge, MA, USA"
     start: "2025-03"
     end: "present"
-  - title: "Visiting Researcher"
-    org: "Steno Diabetes Center Copenhagen"
-    location: "Copenhagen, Denmark"
-    start: "2024-04"
-    end: "2024-05"
+    highlights:
+      - "Connecting human genetic evidence to quantitative cellular phenotypes in adipose tissue across 137 donors."
   - title: "Research Assistant, Hansen Group"
     org: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen"
     location: "Copenhagen, Denmark"
     start: "2024-07"
     end: "2024-08"
+  - title: "Visiting Researcher"
+    org: "Steno Diabetes Center Copenhagen"
+    location: "Copenhagen, Denmark"
+    start: "2024-04"
+    end: "2024-05"
+    highlights:
+      - "Diabetic complications studied through integrated proteomic and genomic data."
   - title: "PhD Fellow"
     org: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen"
     location: "Copenhagen, Denmark"
     start: "2021-07"
     end: "2024-06"
+    highlights:
+      - "Established that fasting and post-prandial insulin sensitivity indices carry distinct genetic architectures, indicating separate biological routes into metabolic disease (three first-author papers)."
+      - "Developed and validated genetic risk scores for insulin-resistance subtypes and demonstrated their transfer from adult to paediatric cohorts."
+      - "Delivered 120 stratified analyses across eight cohorts to an international consortium."
   - title: "Research Assistant"
     org: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen"
     location: "Copenhagen, Denmark"
@@ -42,7 +51,7 @@ positions:
     start: "2017-01"
     end: "2019-08"
     highlights:
-      - "Prostate and breast cancer susceptibility locus functional genomics"
+      - "Laboratory of Professor Gong-Hong Wei. Identified and functionally characterised prostate and breast cancer susceptibility loci, from association signal to causal variant, target gene and mechanism."
   - title: "Research Assistant, Vainio lab (developmental biology)"
     org: "Biocenter Oulu / Oulu University Hospital"
     dept: "Seppo J. Vainio lab, Laboratory of Developmental Biology"
@@ -50,22 +59,19 @@ positions:
     start: "2018-06"
     end: "2019-08"
     highlights:
-      - "Regulatory genomics of type 1 diabetes and developmental biology"
-      - "Contributed to the lab's broader stem-cell and genome-editing biosensor research programme"
-  - title: "Quality Control Officer"
-    org: "Popular Chemical Works Ltd"
-    location: "Lahore, Pakistan"
-    start: "2010-09"
-    end: "2013-04"
+      - "Laboratory of Professor Seppo J. Vainio, held concurrently with the position above."
+      - "Performed a promoter reporter study establishing a skin-expressed protein as a readout of systemic glucose state, and worked with skin organoid and stem-cell models for biomarker discovery."
 
 education:
   - degree: "PhD"
-    field: "Statistical Genetics / Genomic Physiology, Translational Metabolic Research"
+    field: "Basic Metabolic Research"
     institution: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen"
     location: "Copenhagen, Denmark"
     start: "2021-06"
     end: "2024-11"
-    thesis: "Genetics of insulin sensitivity and implications for T2D, obesity, and cardiovascular disease"
+    thesis: "Genetic underpinnings of insulin sensitivity indices and their implication in type 2 diabetes and obesity"
+    supervisors: "Niels Grarup (principal), Tune Pers (co-supervisor)"
+    defended: "29 November 2024"
     funding: "Novo Nordisk Foundation, co-funded by the Danish Independent Research Fund (DFF)"
   - degree: "MSc"
     field: "Protein Science and Biotechnology (major: Biochemistry)"
@@ -74,24 +80,26 @@ education:
     start: "2014"
     end: "2017"
     thesis: "Functional annotation of prostate cancer risk variants identifies RGS17 as a disease susceptibility gene"
+    note: "Awarded Best Masters Thesis of the Year 2017 by the Faculty of Biochemistry and Molecular Medicine."
   - degree: "BSc (Hons)"
     field: "Biotechnology"
     institution: "Govt. College University Lahore"
     location: "Lahore, Pakistan"
     start: "2006"
     end: "2010"
+    thesis: "Prediction of transcription factor binding sites in pol II promoters of C. elegans"
 
 teaching:
   - title: "Integrative Post-GWAS Methods: Advanced Statistics, Functional Genomics, and Machine Learning"
     role: "Course initiator, designer and coordinator; teacher"
     org: "Graduate School of Health, Aarhus University (PhD, 2.4 ECTS)"
     period: "August 2026"
-    note: "Developed the curriculum, learning outcomes, teaching material and practical exercises, coordinated a team of ten teachers, and taught two of the main sessions. Registered with Professor Ditte Demontis as course leader."
+    note: "Initiated, designed and coordinated this formal course; first run 24 to 26 August 2026. Responsible for curriculum, content, technical implementation and coordination of a team of contributing teachers, and taught two of the main sessions. Registered with Professor Ditte Demontis as course leader. In the student evaluation, all six respondents agreed the learning outcomes were met and all six would recommend the course."
   - title: "Genetics and Personalized Medicine"
     role: "Teacher"
     org: "Bachelor medical programme, Aarhus University"
     period: "April 2025, November 2025, April 2026"
-    note: "Full-day problem-based genetics teaching for 50 to 60 students per round, within an 8 ECTS course: linkage analysis, pedigree interpretation, Bayesian probability and genomic imprinting."
+    note: "Full-day, problem-based teaching to cohorts of 50 to 60 medical students within an 8 ECTS course: pedigree interpretation, linkage analysis, Bayesian risk calculation and genomic imprinting."
   - title: "Reproducible Research in R: an introductory course on modern data analyses and workflows"
     role: "Teaching assistant"
     org: "Danish Diabetes Academy (PhD and postdoctoral, 30 to 35 participants)"
@@ -101,10 +109,10 @@ teaching:
     org: "Danish Diabetes Academy (PhD and postdoctoral, 30 to 35 participants)"
     period: "June 2022"
 supervision:
-  - count: 4
-    level: "bachelor medical research projects (10 ECTS, externally examined)"
+  - text: "Four bachelor medical students supervised through complete research projects of 10 ECTS each, externally examined: one from March to June 2026, two from October to December 2025 and one from February to May 2025."
     org: "Aarhus University"
-    period: "2025-2026"
+  - text: "Day-to-day supervision of junior colleagues in analysis and code review."
+    org: "Aarhus University"
 software:
   - name: "InsuSensCalc"
     role: "Sole developer"
@@ -122,6 +130,7 @@ software:
     role: "Sole developer"
     platform: "CRAN / Zenodo"
     url: "https://github.com/sufyansuleman/IsletCalc"
+    doi: "10.5281/zenodo.21420133"
     note: "Insulin release, glucagon release, and glucagon resistance indices, complementing InsuSensCalc's insulin-sensitivity focus"
   - name: "MungeSumstats"
     role: "Contributor"
@@ -141,21 +150,25 @@ consortia:
 
 talks:
   - title: "Unravelling the shared genetics and biological mechanisms of ADHD and obesity"
+    venue: "World Congress of Psychiatric Genetics, Glasgow"
+    year: 2026
+    type: "Poster"
+  - title: "Unravelling the shared genetics and biological mechanisms of ADHD and obesity"
     venue: "ESHG Annual Meeting"
     year: 2025
     type: "Poster"
   - title: "Heritability, genetic and phenotypic correlations of surrogate measures of insulin sensitivity and their association with metabolic traits"
     venue: "Metabolism Day, University of Copenhagen"
     year: 2023
-    type: "Poster"
+    type: "Talk"
   - title: "Genetics of insulin sensitivity indices"
     venue: "DDA Summer School on Diabetes and Metabolism"
     year: 2022
     type: "Poster"
-  - title: "Shared genetics of ADHD and obesity"
-    venue: "World Congress of Psychiatric Genetics, Glasgow"
-    year: 2026
-    type: "Poster, upcoming"
+  - title: "Functional characterization of prostate cancer risk loci by SNPs-seq and STARR-seq (co-author)"
+    venue: "American Association for Cancer Research Annual Meeting"
+    year: 2017
+    type: "Poster"
 
 manuscripts_in_preparation:
   - title: "Unraveling shared genetics and biological mechanisms of ADHD and obesity"
@@ -165,10 +178,22 @@ manuscripts_in_preparation:
     role: "Contributing author"
     year: 2025
 
-awards:
+grants:
   - title: "Co-applicant, DFF Research Project 1 grant 1030-00280B: Muscle-specific genetic impact on insulin sensitivity, type 2 diabetes and cardiovascular disease"
-    org: "Independent Research Fund Denmark (DFF), Health and Disease; principal investigator Niels Grarup; funded my PhD fellowship"
+    funder: "Independent Research Fund Denmark (DFF), Health and Disease"
+    amount: "DKK 2.5 million"
     period: "2021-2024"
+    note: "Main applicant Niels Grarup. Funded the PhD fellowship."
+
+service:
+  - title: "Peer reviewer, Journal of Diabetes & Metabolic Disorders"
+    org: "Springer Nature"
+    period: "2026"
+  - title: "Helped organise a course on biosensor development"
+    org: "University of Oulu"
+    period: "November 2018"
+
+awards:
   - title: "Competitive PhD Fellowship"
     org: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen"
     period: "2021-2024"
@@ -184,6 +209,7 @@ memberships:
   - name: "International Society of Psychiatric Genetics (ISPG)"
     since: "2026"
 
+# not rendered on the site or PDF
 certifications:
   - name: "GDPR and UK Biobank Data Protection (4 modules)"
     issuer: "UK Biobank"
@@ -308,3 +334,5 @@ languages:
     level: "Conversational"
   - language: "Urdu"
     level: "Native"
+  - language: "Arabic"
+    level: "Basic"

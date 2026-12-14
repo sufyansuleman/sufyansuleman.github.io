@@ -1,13 +1,24 @@
 ---
-import CallToAction from '../../components/CallToAction.astro';
 import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import CardGrid from '../../components/CardGrid.astro';
 import Card from '../../components/Card.astro';
 import Cover from '../../components/Cover.astro';
-import { getItems } from '../../lib/catalog';
+import { getItems, allItems } from '../../lib/catalog';
+import { getArchives } from '../../lib/publications';
 
 const tools = getItems('tool');
+const archives = getArchives();
+const catalogByDoi = new Map(
+  allItems()
+    .filter((item) => item.links.doi)
+    .map((item) => [item.links.doi!.toLowerCase(), item.title])
+);
+
+function archiveTitle(doi: string | null, fallback: string): string {
+  if (!doi) return fallback;
+  return catalogByDoi.get(`https://doi.org/${doi}`.toLowerCase()) ?? fallback;
+}
 
 function metaLine(item: (typeof tools)[number]) {
   const lang = item.repo?.language ?? item.manual?.language;
@@ -20,7 +31,7 @@ function metaLine(item: (typeof tools)[number]) {
 
 <Base title="Software">
   <section class="container-x py-20">
-    <SectionHeader
+    <SectionHeader page
       title="Software"
       lede="Open-source R packages, a browser and command-line application, a reference pipeline and an interactive data browser, built for clinical, metabolic and genomic research."
     />
@@ -39,7 +50,27 @@ function metaLine(item: (typeof tools)[number]) {
           </Card>
         ))}
       </CardGrid>
-      <CallToAction kind="tools-list" />
     </div>
+
+    {archives.length > 0 && (
+      <div class="mt-16 border-t border-line pt-10 dark:border-[#233049]">
+        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Archived software and teaching materials</h2>
+        <ul class="mt-6 space-y-3">
+          {archives.map((a) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="text-ink dark:text-white">{archiveTitle(a.doi, a.title)}</span>
+              <span class="flex items-center gap-3 text-muted">
+                {a.year}
+                {a.doi && (
+                  <a href={`https://doi.org/${a.doi}`} target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover">
+                    {a.doi}
+                  </a>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </section>
 </Base>

@@ -1,5 +1,4 @@
 ---
-import CallToAction from '../../components/CallToAction.astro';
 import Base from '../../layouts/Base.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import ButtonLink from '../../components/ButtonLink.astro';
@@ -18,11 +17,31 @@ function metaLine(course: NonNullable<(typeof courses)[number]['course']>): stri
 
 <Base title="Teaching">
   <section class="container-x py-20">
-    <SectionHeader
+    <SectionHeader page
       title="Teaching"
       lede="University teaching, supervision, and open self-paced courses for researchers and statistical programmers."
     />
-    <h2 class="mt-12 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Open courses</h2>
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">University teaching</h2>
+    <ul class="mt-6 space-y-6">
+      {cv.teaching.map((t) => (
+        <li class="rounded-2xl border border-line bg-white p-6 dark:bg-[#111A2E] dark:border-[#233049]">
+          <p class="text-lg font-semibold text-primary dark:text-white">{t.title}</p>
+          <p class="mt-1 text-sm text-muted">{t.role} · {t.org} · {t.period}</p>
+          {t.note && <p class="mt-3 text-ink dark:text-[#E5EAF2]">{t.note}</p>}
+        </li>
+      ))}
+    </ul>
+    {cv.supervision.length > 0 && (
+      <>
+        <h2 class="mt-16 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Supervision</h2>
+        <ul class="mt-6 space-y-2">
+          {cv.supervision.map((s) => (
+            <li class="text-ink dark:text-[#E5EAF2]">{s.text}<span class="text-muted"> {s.org}.</span></li>
+          ))}
+        </ul>
+      </>
+    )}
+    <h2 class="mt-16 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Open courses</h2>
     <div class="mt-6 space-y-6">
       {courses.map((item) => {
         return (
@@ -50,26 +69,5 @@ function metaLine(course: NonNullable<(typeof courses)[number]['course']>): stri
         );
       })}
     </div>
-    <h2 class="mt-16 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">University teaching</h2>
-    <ul class="mt-6 space-y-6">
-      {cv.teaching.map((t) => (
-        <li class="rounded-2xl border border-line bg-white p-6 dark:bg-[#111A2E] dark:border-[#233049]">
-          <p class="text-lg font-semibold text-primary dark:text-white">{t.title}</p>
-          <p class="mt-1 text-sm text-muted">{t.role} · {t.org} · {t.period}</p>
-          {t.note && <p class="mt-3 text-ink dark:text-[#E5EAF2]">{t.note}</p>}
-        </li>
-      ))}
-    </ul>
-    {cv.supervision.length > 0 && (
-      <>
-        <h2 class="mt-16 text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Supervision</h2>
-        <ul class="mt-6 space-y-2">
-          {cv.supervision.map((s) => (
-            <li class="text-ink dark:text-[#E5EAF2]">Supervised {s.count} {s.level}<span class="text-muted">, {s.org}, {s.period}</span></li>
-          ))}
-        </ul>
-      </>
-    )}
-    <CallToAction kind="courses-list" />
   </section>
 </Base>

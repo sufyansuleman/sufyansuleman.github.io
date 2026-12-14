@@ -1,5 +1,4 @@
 ---
-import CallToAction from '../../components/CallToAction.astro';
 import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ButtonLink from '../../components/ButtonLink.astro';
@@ -139,6 +138,5 @@ const updated = item.updated
         )}
       </aside>
     </div>
-    <CallToAction kind="tool" name={item.title} question={item.cta?.question} detail={item.cta?.detail} />
   </section>
 </Base>

@@ -8,7 +8,7 @@ import { join, extname } from 'node:path';
 const DIST = 'dist';
 const OUT = process.env.SHOOT_OUT ?? 'qa';
 const routes = process.argv.slice(2).length ? process.argv.slice(2)
-  : ['/', '/about/', '/tools/', '/apps/', '/courses/', '/publications/', '/data/', '/projects/', '/cv/', '/contact/'];
+  : ['/', '/research/', '/publications/', '/tools/', '/courses/', '/cv/', '/writing/'];
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.xml': 'application/xml' };
 
