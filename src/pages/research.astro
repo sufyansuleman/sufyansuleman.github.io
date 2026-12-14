@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PubItem from '../components/PubItem.astro';
 import MailLine from '../components/MailLine.astro';
-import { getPublications, getArchives, topics, years, countArticles, countConference, fetchedAt } from '../lib/publications';
+import { getPublications, getArchives, topics, years, countArticles, countConference, fetchedAt, isConference } from '../lib/publications';
 import { allItems } from '../lib/catalog';
 
 const publications = getPublications();
@@ -21,11 +21,12 @@ function archiveTitle(doi: string | null, fallback: string): string {
 const yearList = years();
 const updated = new Date(fetchedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const byYear = yearList.map((year) => ({
-  year,
-  items: publications.filter((p) => p.year === year)
-}));
-const noYear = publications.filter((p) => p.year == null);
+const articles = publications.filter((p) => !isConference(p));
+const abstracts = publications.filter(isConference);
+const byYear = yearList
+  .map((year) => ({ year, items: articles.filter((p) => p.year === year) }))
+  .filter((g) => g.items.length > 0);
+const noYear = articles.filter((p) => p.year == null);
 import Badge from '../components/Badge.astro';
 import { projects, profile } from '../lib/data';
 import { getItem } from '../lib/catalog';
@@ -174,7 +175,7 @@ function resolveLinks(project: (typeof projects)[number]) {
     )}
 
     <div class="mt-20 border-t border-line pt-12 dark:border-[#233049]">
-      <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Publications</h2>
+      <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Journal articles</h2>
       <p class="mt-3 max-w-2xl text-muted">{`${countArticles()} journal articles and ${countConference()} conference papers, sourced from ORCID (0000-0001-6612-6915), updated ${updated}.`}</p>
     </div>
 
@@ -216,6 +217,15 @@ function resolveLinks(project: (typeof projects)[number]) {
       )}
       <p id="pub-empty" class="hidden py-10 text-center text-muted">No publications match the current filters.</p>
     </div>
+
+    {abstracts.length > 0 && (
+      <div class="mt-16 border-t border-line pt-10 dark:border-[#233049]" id="conference-abstracts">
+        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Conference abstracts</h2>
+        <ul class="mt-2">
+          {abstracts.map((pub) => <PubItem pub={pub} />)}
+        </ul>
+      </div>
+    )}
 
     <div class="mt-10">
       <MailLine text="Working on similar questions? I am open to collaboration." subject="Collaboration" />

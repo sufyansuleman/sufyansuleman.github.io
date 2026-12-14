@@ -1,7 +1,127 @@
 {
-  "fetched_at": "2026-09-12T11:05:30.996Z",
+  "fetched_at": "2026-12-14T10:16:39.561Z",
   "source": "orcid+openalex",
   "publications": [
+    {
+      "id": "10.1016/j.euroneuro.2026.113425",
+      "doi": "10.1016/j.euroneuro.2026.113425",
+      "title": "DISSECTING THE SHARED GENETIC ARCHITECTURE OF WEIGHT-RELATED PHENOTYPES ACROSS PSYCHIATRIC CONDITIONS",
+      "type": "journal-article",
+      "year": 2026,
+      "journal": "European Neuropsychopharmacology",
+      "authors": [
+        {
+          "name": "Romane Julie Launay",
+          "is_self": false
+        },
+        {
+          "name": "Trine Tollerup Nielsen",
+          "is_self": false
+        },
+        {
+          "name": "Sufyan Suleman",
+          "is_self": true
+        },
+        {
+          "name": "Roelof A. J. Smit",
+          "is_self": false
+        },
+        {
+          "name": "Jakob Grove",
+          "is_self": false
+        },
+        {
+          "name": "L. J. Petersen",
+          "is_self": false
+        },
+        {
+          "name": "Ruth J. F. Loos",
+          "is_self": false
+        },
+        {
+          "name": "Ditte Demontis",
+          "is_self": false
+        }
+      ],
+      "abstract": null,
+      "cited_by_count": 0,
+      "is_oa": false,
+      "oa_url": null,
+      "volume": "111",
+      "issue": null,
+      "pages": "113425",
+      "openalex_id": "https://openalex.org/W7213888579"
+    },
+    {
+      "id": "10.1016/j.euroneuro.2026.113138",
+      "doi": "10.1016/j.euroneuro.2026.113138",
+      "title": "LARGE GENOME-WIDE ANALYSES HIGHLIGHT SHARED BIOLOGICAL MECHANISMS OF DEPRESSION AND BODY MASS INDEX",
+      "type": "journal-article",
+      "year": 2026,
+      "journal": "European Neuropsychopharmacology",
+      "authors": [
+        {
+          "name": "Asmat Ullah",
+          "is_self": false
+        },
+        {
+          "name": "Trine Tollerup Nielsen",
+          "is_self": false
+        },
+        {
+          "name": "Roelof A. J. Smit",
+          "is_self": false
+        },
+        {
+          "name": "Sufyan Suleman",
+          "is_self": true
+        },
+        {
+          "name": "Apurba Shil",
+          "is_self": false
+        },
+        {
+          "name": "Romane Julie Launay",
+          "is_self": false
+        },
+        {
+          "name": "Paulina Strzelecka",
+          "is_self": false
+        },
+        {
+          "name": "Yu-Han H. Hsu",
+          "is_self": false
+        },
+        {
+          "name": "Samantha Cassity",
+          "is_self": false
+        },
+        {
+          "name": "Virginia Díez‐Obrero",
+          "is_self": false
+        },
+        {
+          "name": "Kasper Lage",
+          "is_self": false
+        },
+        {
+          "name": "Ruth J. F. Loos",
+          "is_self": false
+        },
+        {
+          "name": "Ditte Demontis",
+          "is_self": false
+        }
+      ],
+      "abstract": null,
+      "cited_by_count": 0,
+      "is_oa": false,
+      "oa_url": null,
+      "volume": "111",
+      "issue": null,
+      "pages": "113138",
+      "openalex_id": "https://openalex.org/W7213942959"
+    },
     {
       "id": "10.1159/000553060",
       "doi": "10.1159/000553060",
@@ -11,7 +131,7 @@
       "journal": "Molecular Syndromology",
       "authors": [
         {
-          "name": "MARYAM NASEER",
+          "name": "Maryam Naseer",
           "is_self": false
         },
         {
@@ -59,7 +179,7 @@
           "is_self": false
         }
       ],
-      "abstract": "Introduction: Glycogen storage diseases (GSDs) are a group of inherited metabolic disorders characterized by impaired glycogen metabolism, primarily affecting the liver and muscles. Methods: A retrospective cross-sectional study was conducted. Medical records of 72 children afflicted with GSDs were reviewed for clinical features, family history, and consanguinity. Sequencing was performed using DNA samples from patients and their family members. Results: Of the 72 patients, the median age at presentation was 5.0 months (interquartile range: 1.8-9.0). Common features included abdominal distension (97.2%), hepatomegaly (94.4%), doll-like facies (54.2%), and failure to thrive (53%). Other findings included acidotic breathing, developmental delay, vomiting, convulsions, and positive family history. All cases involved consanguinity. Thirty-eight pathogenic variants were identified across nine GSD-associated genes. Conclusion: Abdominal distension, hepatomegaly, and failure to thrive are key clinical indicators of GSDs. Genetic testing improves diagnostic accuracy and classification, and our findings expand the mutational spectrum of GSDs in Pakistan",
+      "abstract": "Introduction: Glycogen storage diseases (GSDs) are a group of inherited metabolic disorders characterized by impaired glycogen metabolism, primarily affecting the liver and muscles. Methods: A retrospective cross-sectional study was conducted. Medical records of 72 children afflicted with GSDs were reviewed for clinical features, family history, and consanguinity. Sequencing was performed using DNA samples from patients and their family members. Results: Of the 72 patients, the median age at presentation was 5.0 months (interquartile range: 1.8-9.0). Common features included abdominal distension (97.2%), hepatomegaly (94.4%), doll-like facies (54.2%), and failure to thrive (53%). Other findings included acidotic breathing, developmental delay, vomiting, convulsions, and positive family history. All cases involved consanguinity. Thirty-eight pathogenic variants were identified across nine GSD-associated genes. Conclusion: Abdominal distension, hepatomegaly, and failure to thrive are key clinical indicators of GSDs. Genetic testing improves diagnostic accuracy and classification, and our findings expand the mutational spectrum of GSDs in Pakistan.",
       "cited_by_count": 0,
       "is_oa": true,
       "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13427025/",
@@ -67,6 +187,72 @@
       "issue": null,
       "pages": "1",
       "openalex_id": "https://openalex.org/W7164920924"
+    },
+    {
+      "id": "10.1016/j.euroneuro.2026.113132",
+      "doi": "10.1016/j.euroneuro.2026.113132",
+      "title": "UNRAVELLING THE SHARED GENETICS AND BIOLOGICAL MECHANISMS OF ADHD AND OBESITY",
+      "type": "journal-article",
+      "year": 2026,
+      "journal": "European Neuropsychopharmacology",
+      "authors": [
+        {
+          "name": "Sufyan Suleman",
+          "is_self": true
+        },
+        {
+          "name": "Asmat Ullah",
+          "is_self": false
+        },
+        {
+          "name": "Trine Nielsen",
+          "is_self": false
+        },
+        {
+          "name": "Romane Julie Launay",
+          "is_self": false
+        },
+        {
+          "name": "Apurba Shil",
+          "is_self": false
+        },
+        {
+          "name": "Roelof A. J. Smit",
+          "is_self": false
+        },
+        {
+          "name": "Hesam Dashti",
+          "is_self": false
+        },
+        {
+          "name": "Rama Kaalia",
+          "is_self": false
+        },
+        {
+          "name": "Mayank Murali",
+          "is_self": false
+        },
+        {
+          "name": "Ruth J. F. Loos",
+          "is_self": false
+        },
+        {
+          "name": "Melina Claussnitzer",
+          "is_self": false
+        },
+        {
+          "name": "Ditte Demontis",
+          "is_self": false
+        }
+      ],
+      "abstract": null,
+      "cited_by_count": 0,
+      "is_oa": false,
+      "oa_url": null,
+      "volume": "111",
+      "issue": null,
+      "pages": "113132",
+      "openalex_id": "https://openalex.org/W7213881876"
     },
     {
       "id": "10.1038/s41598-025-98507-w",
@@ -81,15 +267,15 @@
           "is_self": true
         },
         {
-          "name": "Lars Ängquist",
+          "name": "Lars Henrik Ängquist",
           "is_self": false
         },
         {
-          "name": "Allan Linneberg",
+          "name": "Allan R Linneberg",
           "is_self": false
         },
         {
-          "name": "Torben Frøstrup Hansen",
+          "name": "Torben Hansen",
           "is_self": false
         },
         {
@@ -97,8 +283,8 @@
           "is_self": false
         }
       ],
-      "abstract": "Insulin sensitivity (IS) is a key determinant of metabolic health and may share genetic factors with obesity-related traits. Previous large-scale genetic studies have identified variants associated with IS as well as obesity related traits like body mass index (BMI) and waist-to-hip ratio (WHR). Notably, many of these associations are shared across traits, indicating a potential genetic overlap. However, the genetic intersection between IS and obesity-related traits remains underexplored. To explore this gap, we investigated associations between six IS indices, including fasting and post-glucose load measures, and genetic variants linked to BMI and WHR to determine their influence on IS and related cardiometabolic traits. To achieve this, we calculated six IS indices using fasting and oral glucose tolerance test (OGTT) data from 5,007 non-diabetic individuals, grouping them into fasting, OGTT 0,120 , and OGTT 0,30,120 categories. A total of 678 BMI-associated and 265 WHR-associated genetic variants were analysed using linear regression, adjusting for age and sex, with sex-specific analyses for WHR. Analyses were conducted with and without BMI adjustments and corrected for multiple testing (p adj ). Additionally, we explored the relationship between IS-linked variants and their associations with type 2 diabetes (T2D), coronary artery disease (CAD) and stroke. Among the 678 BMI-associated variants, 100 showed nominal associations ( p < 0.05) with at least one IS index; and 20 remained significant after multiple testing correction (p adj < 0.05) when not adjusting for BMI. After adjusting for BMI, 70 variants retained nominal associations, and six remained significant (p adj < 0.05). In sex-specific analyses of the 265 WHR-associated variants, 12 variants were associated in females when adjusted for BMI, whereas no significant associations were observed in males. Furthermore, BMI- and WHR-associated variants linked to decreased IS, such as those in FTO and VPS13C loci , were also associated with increased T2D and stroke risk, whereas IS-increasing variants, including those in VPS13C and PPARG , were linked to lower T2D and stroke risk, with some, like THADA , showing opposing effects on CAD. This study offers insights into genetic variants that influence both IS and obesity-related traits, revealing BMI- and WHR-associated variants with both positive and negative effects on IS and their potential impact on cardiometabolic health.",
-      "cited_by_count": 1,
+      "abstract": "Insulin sensitivity (IS) is a key determinant of metabolic health and may share genetic factors with obesity-related traits. Previous large-scale genetic studies have identified variants associated with IS as well as obesity related traits like body mass index (BMI) and waist-to-hip ratio (WHR). Notably, many of these associations are shared across traits, indicating a potential genetic overlap. However, the genetic intersection between IS and obesity-related traits remains underexplored. To explore this gap, we investigated associations between six IS indices, including fasting and post-glucose load measures, and genetic variants linked to BMI and WHR to determine their influence on IS and related cardiometabolic traits. To achieve this, we calculated six IS indices using fasting and oral glucose tolerance test (OGTT) data from 5,007 non-diabetic individuals, grouping them into fasting, OGTT0,120, and OGTT0,30,120 categories. A total of 678 BMI-associated and 265 WHR-associated genetic variants were analysed using linear regression, adjusting for age and sex, with sex-specific analyses for WHR. Analyses were conducted with and without BMI adjustments and corrected for multiple testing (padj). Additionally, we explored the relationship between IS-linked variants and their associations with type 2 diabetes (T2D), coronary artery disease (CAD) and stroke. Among the 678 BMI-associated variants, 100 showed nominal associations (p < 0.05) with at least one IS index; and 20 remained significant after multiple testing correction (padj < 0.05) when not adjusting for BMI. After adjusting for BMI, 70 variants retained nominal associations, and six remained significant (padj < 0.05). In sex-specific analyses of the 265 WHR-associated variants, 12 variants were associated in females when adjusted for BMI, whereas no significant associations were observed in males. Furthermore, BMI- and WHR-associated variants linked to decreased IS, such as those in FTO and VPS13C loci, were also associated with increased T2D and stroke risk, whereas IS-increasing variants, including those in VPS13C and PPARG, were linked to lower T2D and stroke risk, with some, like THADA, showing opposing effects on CAD. This study offers insights into genetic variants that influence both IS and obesity-related traits, revealing BMI- and WHR-associated variants with both positive and negative effects on IS and their potential impact on cardiometabolic health.",
+      "cited_by_count": 2,
       "is_oa": true,
       "oa_url": "https://www.nature.com/articles/s41598-025-98507-w.pdf",
       "volume": "15",
@@ -177,7 +363,7 @@
           "is_self": false
         },
         {
-          "name": "Sara Stinson",
+          "name": "Sara Elizabeth Stinson",
           "is_self": false
         },
         {
@@ -185,7 +371,7 @@
           "is_self": false
         },
         {
-          "name": "Oluf Pedersen",
+          "name": "Oluf Borbye Pedersen",
           "is_self": false
         },
         {
@@ -193,7 +379,7 @@
           "is_self": false
         },
         {
-          "name": "Torben Hansen",
+          "name": "Torben F. Hansen",
           "is_self": false
         },
         {
@@ -202,7 +388,7 @@
         }
       ],
       "abstract": "CONTEXT: Insulin resistance (IR) is a key factor in the development of cardiometabolic diseases. While genetic risk scores (GRSs) for IR have been developed and validated in adult populations, it is unclear if they can be used for risk assessment in youth. OBJECTIVE: Our objective was to investigate whether adult-derived GRSs for IR associate with cardiometabolic traits in children and adolescents. METHODS: We studied a group of children and adolescents with obesity (n = 1680) and a group without obesity (n = 1804). We constructed 3 GRSs based on fasting (IR-GRS27), oral glucose tolerance test (IR-GRS8), and IR-related phenotypes (IR-GRS51) from previous genome-wide association studies. Using an additive genetic model, we calculated weighted GRSs and analyzed their associations with cardiometabolic traits using linear and logistic regression models. RESULTS: The IR-GRS27 was associated with higher serum concentrations of fasting insulin, C-peptide, triglycerides (TG), gamma-glutamyl transferase and alanine aminotransferase (ALT), and homeostatic model assessment of insulin resistance. The IR-GRS27 was furthermore associated with a higher prevalence of IR and ALT. IR-GRS51 was associated with higher TG and lower high-density lipoprotein cholesterol, while IR-GRS8 associated with lower total cholesterol, low-density lipoprotein cholesterol, and increased ALT. IR-GRS27 and IR-GRS8 were additionally associated with a higher prevalence of IR and steatotic liver disease, respectively. CONCLUSION: Adult-derived GRSs for IR are significantly associated with cardiometabolic traits in children and adolescents. If validated in independent study samples, our findings suggest the contribution of adult-based GRSs in assessing IR-related cardiometabolic risk in youth.",
-      "cited_by_count": 2,
+      "cited_by_count": 3,
       "is_oa": true,
       "oa_url": "https://academic.oup.com/jcem/advance-article-pdf/doi/10.1210/clinem/dgae882/61222373/dgae882.pdf",
       "volume": "110",
@@ -227,7 +413,7 @@
           "is_self": false
         },
         {
-          "name": "Lars Ängquist",
+          "name": "Lars Henrik Ängquist",
           "is_self": false
         },
         {
@@ -235,7 +421,7 @@
           "is_self": false
         },
         {
-          "name": "Allan Linneberg",
+          "name": "Allan R Linneberg",
           "is_self": false
         },
         {
@@ -243,7 +429,7 @@
           "is_self": false
         },
         {
-          "name": "Torben Hansen",
+          "name": "Torben F. Hansen",
           "is_self": false
         },
         {
@@ -252,7 +438,7 @@
         }
       ],
       "abstract": "CONTEXT: Insulin sensitivity (IS) is an important factor in type 2 diabetes (T2D) and can be estimated by many different indices. OBJECTIVE: We aimed to compare the genetic components underlying IS indices obtained from fasting and oral glucose-stimulated plasma glucose and serum insulin levels. METHODS: We computed 21 IS indices, classified as fasting, OGTT0,120, and OGTT0,30,120 indices, using fasting and oral glucose tolerance test (OGTT) data in 2 cohorts. We used data from a family cohort (n = 313) to estimate the heritability and the genetic and phenotypic correlations of IS indices. The population cohort, Inter99 (n = 5343), was used to test for associations between IS indices and 426 genetic variants known to be associated with T2D. RESULTS: Heritability estimates of IS indices ranged between 19% and 38%. Fasting and OGTT0,30,120 indices had high genetic (ρG) and phenotypic (ρP) pairwise correlations (ρG and ρP: 0.88 to 1) The OGTT0,120 indices displayed a wide range of pairwise correlations (ρG: 0.17-1.00 and ρP: 0.13-0.97). We identified statistically significant associations between IS indices and established T2D-associated variants. The PPARG rs11709077 variant was associated only with fasting indices and PIK3R rs4976033 only with OGTT0,30,120 indices. The variants in FAM63A/MINDY1, GCK, C2CD4A/B, and FTO loci were associated only with OGTT0,120 indices. CONCLUSION: Even though the IS indices mostly share a common genetic background, notable differences emerged between OGTT0,120 indices. The fasting and OGTT-based indices have distinct associations with T2D risk variants. This work provides a basis for future large-scale genetic investigations into the differences between IS indices.",
-      "cited_by_count": 4,
+      "cited_by_count": 5,
       "is_oa": true,
       "oa_url": "https://academic.oup.com/jcem/advance-article-pdf/doi/10.1210/clinem/dgae275/57271091/dgae275.pdf",
       "volume": "109",
@@ -294,7 +480,7 @@
         }
       ],
       "abstract": "Four affected individuals from a large consanguineous family were diagnosed with variable phenotypes of cholestasis based on their clinical laboratory and biopsy findings. Cholestasis is a condition when there is not enough bile flow between liver and small intestine. Two of the affected individuals (IV-1, IV-4) died of cholestatic liver at an early age, while the other two patients are alive with chronic liver disease. Clinical exome and Sanger sequencing identified a novel homozygous pathogenic variant (c.482-7_500del) in the patients.",
-      "cited_by_count": 3,
+      "cited_by_count": 4,
       "is_oa": true,
       "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/cge.14444",
       "volume": "105",
@@ -347,7 +533,7 @@
           "is_self": false
         },
         {
-          "name": "Mette K. Andersen",
+          "name": "Mette Korre Andersen",
           "is_self": false
         },
         {
@@ -359,7 +545,7 @@
           "is_self": false
         },
         {
-          "name": "Stefan R. Bornstein",
+          "name": "Stefan Richard Bornstein",
           "is_self": false
         },
         {
@@ -383,7 +569,7 @@
           "is_self": false
         },
         {
-          "name": "Tine D. Clausen",
+          "name": "Tine Dalsgaard Clausen",
           "is_self": false
         },
         {
@@ -447,7 +633,7 @@
           "is_self": false
         },
         {
-          "name": "Sandra M. Herrmann",
+          "name": "Sandra Herrmann",
           "is_self": false
         },
         {
@@ -459,7 +645,7 @@
           "is_self": false
         },
         {
-          "name": "Willa A. Hsueh",
+          "name": "Willa Ann Hsueh",
           "is_self": false
         },
         {
@@ -471,7 +657,7 @@
           "is_self": false
         },
         {
-          "name": "Anna Jonsson",
+          "name": "Anna Elisabet Jonsson",
           "is_self": false
         },
         {
@@ -479,15 +665,15 @@
           "is_self": false
         },
         {
-          "name": "Marcus E. Kleber",
+          "name": "Marcus Edi Kleber",
           "is_self": false
         },
         {
-          "name": "Péter Kovács",
+          "name": "Peter Louis Kovacs",
           "is_self": false
         },
         {
-          "name": "Timo A. Lakka",
+          "name": "Timo Antero Lakka",
           "is_self": false
         },
         {
@@ -507,7 +693,7 @@
           "is_self": false
         },
         {
-          "name": "Allan Linneberg",
+          "name": "Allan R Linneberg",
           "is_self": false
         },
         {
@@ -523,7 +709,7 @@
           "is_self": false
         },
         {
-          "name": "Elisabeth R. Mathiesen",
+          "name": "Elisabeth Reinhardt Mathiesen",
           "is_self": false
         },
         {
@@ -567,11 +753,11 @@
           "is_self": false
         },
         {
-          "name": "Kai Savonen",
+          "name": "Kai P. Savonen",
           "is_self": false
         },
         {
-          "name": "Markus Scholz",
+          "name": "Markus R. Scholz",
           "is_self": false
         },
         {
@@ -579,7 +765,7 @@
           "is_self": false
         },
         {
-          "name": "Sara Stinson",
+          "name": "Sara Elizabeth Stinson",
           "is_self": false
         },
         {
@@ -595,7 +781,7 @@
           "is_self": false
         },
         {
-          "name": "Matti Uusitupa",
+          "name": "Matti I.J. Uusitupa",
           "is_self": false
         },
         {
@@ -635,7 +821,7 @@
           "is_self": false
         },
         {
-          "name": "Yii‐Der Ida Chen",
+          "name": "Yii-Der Ida Chen",
           "is_self": false
         },
         {
@@ -663,7 +849,7 @@
           "is_self": false
         },
         {
-          "name": "Torben Hansen",
+          "name": "Torben F. Hansen",
           "is_self": false
         },
         {
@@ -731,7 +917,7 @@
           "is_self": false
         },
         {
-          "name": "Róbert Wágner",
+          "name": "Robert J. Wagner",
           "is_self": false
         },
         {
@@ -775,10 +961,10 @@
           "is_self": false
         }
       ],
-      "abstract": "Distinct tissue-specific mechanisms mediate insulin action in fasting and postprandial states. Previous genetic studies have largely focused on insulin resistance in the fasting state, where hepatic insulin action dominates. Here we studied genetic variants influencing insulin levels measured 2 h after a glucose challenge in >55,000 participants from three ancestry groups. We identified ten new loci (P < 5 × 10−8) not previously associated with postchallenge insulin resistance, eight of which were shown to share their genetic architecture with type 2 diabetes in colocalization analyses. We investigated candidate genes at a subset of associated loci in cultured cells and identified nine candidate genes newly implicated in the expression or trafficking of GLUT4, the key glucose transporter in postprandial glucose uptake in muscle and fat. By focusing on postprandial insulin resistance, we highlighted the mechanisms of action at type 2 diabetes loci that are not adequately captured by studies of fasting glycemic traits. Genome-wide association analyses of two oral glucose tolerance test-derived measures of postprandial insulin resistance discover ten new loci. Functional characterization identifies nine candidate genes implicated in the regulation of GLUT4.",
-      "cited_by_count": 82,
+      "abstract": "Distinct tissue-specific mechanisms mediate insulin action in fasting and postprandial states. Previous genetic studies have largely focused on insulin resistance in the fasting state, where hepatic insulin action dominates. Here we studied genetic variants influencing insulin levels measured 2 h after a glucose challenge in >55,000 participants from three ancestry groups. We identified ten new loci (P < 5 × 10-8) not previously associated with postchallenge insulin resistance, eight of which were shown to share their genetic architecture with type 2 diabetes in colocalization analyses. We investigated candidate genes at a subset of associated loci in cultured cells and identified nine candidate genes newly implicated in the expression or trafficking of GLUT4, the key glucose transporter in postprandial glucose uptake in muscle and fat. By focusing on postprandial insulin resistance, we highlighted the mechanisms of action at type 2 diabetes loci that are not adequately captured by studies of fasting glycemic traits.",
+      "cited_by_count": 91,
       "is_oa": true,
-      "oa_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/7614755",
+      "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614755/pdf/EMS178611.pdf",
       "volume": "55",
       "issue": "6",
       "pages": "973",
@@ -830,7 +1016,7 @@
         }
       ],
       "abstract": "BACKGROUND: Anophthalmia and microphthalmia are severe developmental ocular disorders that affect the size of the ocular globe and can be unilateral or bilateral. The disease is found in syndromic as well as non-syndromic forms. It is genetically caused by chromosomal aberrations, copy number variations and single gene mutations, along with non-genetic factors such as viral infections, deficiency of vitamin A and an exposure to alcohol or drugs during pregnancy. To date, more than 30 genes having different modes of inheritance patterns are identified as causing anophthalmia and microphthalmia. METHODS: In the present study, a clinical and genetic analysis was performed of six patients with anophthalmia and microphthalmia and/or additional phenotypes of intellectual disability, developmental delay and cerebral palsy from a large consanguineous Pakistani family. Whole exome sequencing followed by data analysis for variants prioritization and validation through Sanger sequencing was performed to identify the disease causing variant(s). American College of Medical Genetics and Genomics (ACMG) guidelines were applied to classify clinical interpretation of the prioritized variants. RESULTS: Clinical investigations revealed that the affected individuals are afflicted with anophthalmia. Three of the patients showed additional phenotype of intellectual disability, developmental delays and other neurological symptoms. Whole exome sequencing of the DNA samples of the affected members in the family identified a novel homozygous stop gain mutation (NM_012186: c.106G>T: p.Glu36*) in Forkhead Box E3 (FOXE3) gene shared by all affected individuals. Moreover, patients segregating additional phenotypes of spastic paraplegia, intellectual disability, hearing loss and microcephaly showed an additional homozygous sequence variant (NM_004722: c.953G>A: p.Arg318Gln) in AP4M1. Sanger sequencing validated the correct segregation of the identified variants in the affected family. ACMG guidelines predicted the variants to be pathogenic. CONCLUSIONS: We have investigated first case of syndromic anophthalmia caused by variants in the FOXE3 and AP4M1. The present findings are helpful for understanding pathological role of the mutations of the genes in syndromic forms of anophthalmia. Furthermore, the study signifies searching for the identification of second variant in families with patients exhibiting variable phenotypes. In addition, the findings will help clinical geneticists, genetic counselors and the affected family with respect to prenatal testing, family planning and genetic counseling.",
-      "cited_by_count": 6,
+      "cited_by_count": 10,
       "is_oa": false,
       "oa_url": null,
       "volume": "26",
@@ -863,7 +1049,7 @@
           "is_self": false
         },
         {
-          "name": "Abdullah Abdullah",
+          "name": "Abdullah",
           "is_self": false
         },
         {
@@ -875,7 +1061,7 @@
           "is_self": false
         },
         {
-          "name": "Torben Hansen",
+          "name": "Torben F. Hansen",
           "is_self": false
         },
         {
@@ -884,7 +1070,7 @@
         }
       ],
       "abstract": null,
-      "cited_by_count": 6,
+      "cited_by_count": 8,
       "is_oa": false,
       "oa_url": null,
       "volume": "23",
@@ -922,9 +1108,9 @@
         }
       ],
       "abstract": null,
-      "cited_by_count": 7,
+      "cited_by_count": 8,
       "is_oa": true,
-      "oa_url": "https://curis.ku.dk/ws/files/412458203/IMMU_D_22_00128_R2.pdf",
+      "oa_url": "https://researchprofiles.ku.dk/da/publications/d60878f4-170f-4fe8-ae74-728ab9e57565",
       "volume": "75",
       "issue": "2",
       "pages": "71",
@@ -943,11 +1129,11 @@
           "is_self": false
         },
         {
-          "name": "Hamid Rezvani",
+          "name": "Hamid Reza Rezvani",
           "is_self": false
         },
         {
-          "name": "Diana Motei",
+          "name": "Diana Elena Motei",
           "is_self": false
         },
         {
@@ -967,12 +1153,12 @@
           "is_self": false
         },
         {
-          "name": "Seppo Vainio",
+          "name": "Seppo Juhani Vainio",
           "is_self": false
         }
       ],
       "abstract": "Developing trustworthy, cost effective, minimally or non-invasive glucose sensing strategies is of great need for diabetic patients. In this study, we used an experimental type I diabetic mouse model to examine whether the skin would provide novel means for identifying biomarkers associated with blood glucose level. We first showed that skin glucose levels are rapidly influenced by blood glucose concentrations. We then conducted a proteomic screen of murine skin using an experimental in vivo model of type I diabetes and wild-type controls. Among the proteins that increased expression in response to high blood glucose, Trisk 95 expression was significantly induced independently of insulin signalling. A luciferase reporter assay demonstrated that the induction of Trisk 95 expression occurs at a transcriptional level and is associated with a marked elevation in the Fluo-4AM signal, suggesting a role for intracellular calcium changes in the signalling cascade. Strikingly, these changes lead concurrently to fragmentation of the mitochondria. Moreover, Trisk 95 knockout abolishes both the calcium flux and the mitochondrial phenotype changes indicating dependency of glucose flux in the skin on Trisk 95 function. The data demonstrate that the skin reacts robustly to systemic blood changes, and that Trisk 95 is a promising biomarker for a glucose monitoring assembly.",
-      "cited_by_count": 2,
+      "cited_by_count": 5,
       "is_oa": true,
       "oa_url": "https://www.nature.com/articles/s41598-020-68972-6.pdf",
       "volume": "10",
@@ -1005,7 +1191,7 @@
           "is_self": false
         },
         {
-          "name": "Ping Gao",
+          "name": "Ping Hui Gao",
           "is_self": false
         },
         {
@@ -1109,7 +1295,7 @@
           "is_self": false
         }
       ],
-      "abstract": "Abstract Genome-wide association studies have identified more than 90 susceptibility loci for breast cancer. However, the missing heritability is evident, and the contributions of coding variants to breast cancer susceptibility have not yet been systematically evaluated. Here, we present a large-scale whole-exome association study for breast cancer consisting of 24,162 individuals (10,055 cases and 14,107 controls). In addition to replicating known susceptibility loci (e.g., ESR1, FGFR2, and TOX3), we identify two novel missense variants in C21orf58 (rs13047478, Pmeta = 4.52 × 10−8) and ZNF526 (rs3810151, Pmeta = 7.60 × 10−9) and one new noncoding variant at 7q21.11 (P < 5 × 10−8). C21orf58 and ZNF526 possessed functional roles in the control of breast cancer cell growth, and the two coding variants were found to be the eQTL for several nearby genes. rs13047478 was significantly (P < 5.00 × 10−8) associated with the expression of genes MCM3AP and YBEY in breast mammary tissues. rs3810151 was found to be significantly associated with the expression of genes PAFAH1B3 (P = 8.39 × 10−8) and CNFN (P = 3.77 × 10−4) in human blood samples. C21orf58 and ZNF526, together with these eQTL genes, were differentially expressed in breast tumors versus normal breast. Our study reveals additional loci and novel genes for genetic predisposition to breast cancer and highlights a polygenic basis of disease development. Significance: Large-scale genetic screening identifies novel missense variants and a noncoding variant as predisposing factors for breast cancer. Cancer Res; 78(11); 3087–97. ©2018 AACR.",
+      "abstract": "Genome-wide association studies have identified more than 90 susceptibility loci for breast cancer. However, the missing heritability is evident, and the contributions of coding variants to breast cancer susceptibility have not yet been systematically evaluated. Here, we present a large-scale whole-exome association study for breast cancer consisting of 24,162 individuals (10,055 cases and 14,107 controls). In addition to replicating known susceptibility loci (e.g., ESR1, FGFR2, and TOX3), we identify two novel missense variants in C21orf58 (rs13047478, Pmeta = 4.52 × 10-8) and ZNF526 (rs3810151, Pmeta = 7.60 × 10-9) and one new noncoding variant at 7q21.11 (P < 5 × 10-8). C21orf58 and ZNF526 possessed functional roles in the control of breast cancer cell growth, and the two coding variants were found to be the eQTL for several nearby genes. rs13047478 was significantly (P < 5.00 × 10-8) associated with the expression of genes MCM3AP and YBEY in breast mammary tissues. rs3810151 was found to be significantly associated with the expression of genes PAFAH1B3 (P = 8.39 × 10-8) and CNFN (P = 3.77 × 10-4) in human blood samples. C21orf58 and ZNF526, together with these eQTL genes, were differentially expressed in breast tumors versus normal breast. Our study reveals additional loci and novel genes for genetic predisposition to breast cancer and highlights a polygenic basis of disease development. Significance: Large-scale genetic screening identifies novel missense variants and a noncoding variant as predisposing factors for breast cancer. Cancer Res; 78(11); 3087-97. ©2018 AACR.",
       "cited_by_count": 22,
       "is_oa": false,
       "oa_url": null,
@@ -1127,7 +1313,7 @@
       "journal": "Cell",
       "authors": [
         {
-          "name": "Ping Gao",
+          "name": "Ping Hui Gao",
           "is_self": false
         },
         {
@@ -1187,7 +1373,7 @@
           "is_self": false
         },
         {
-          "name": "Anssi Auvinen",
+          "name": "Anssi P. Auvinen",
           "is_self": false
         },
         {
@@ -1224,9 +1410,9 @@
         }
       ],
       "abstract": null,
-      "cited_by_count": 174,
+      "cited_by_count": 155,
       "is_oa": true,
-      "oa_url": "http://www.cell.com/article/S0092867418307281/pdf",
+      "oa_url": "https://www.cell.com/article/S0092867418307281/pdf",
       "volume": "174",
       "issue": "3",
       "pages": "576",
@@ -1253,7 +1439,7 @@
           "is_self": false
         },
         {
-          "name": "Ping Gao",
+          "name": "Ping Hui Gao",
           "is_self": false
         },
         {
@@ -1310,7 +1496,7 @@
         }
       ],
       "abstract": "Functional characterization of disease-causing variants at risk loci has been a significant challenge. Here we report a high-throughput single-nucleotide polymorphisms sequencing (SNPs-seq) technology to simultaneously screen hundreds to thousands of SNPs for their allele-dependent protein-binding differences. This technology takes advantage of higher retention rate of protein-bound DNA oligos in protein purification column to quantitatively sequence these SNP-containing oligos. We apply this technology to test prostate cancer-risk loci and observe differential allelic protein binding in a significant number of selected SNPs. We also test a unique application of self-transcribing active regulatory region sequencing (STARR-seq) in characterizing allele-dependent transcriptional regulation and provide detailed functional analysis at two risk loci (RGS17 and ASCL2). Together, we introduce a powerful high-throughput pipeline for large-scale screening of functional SNPs at disease risk loci.",
-      "cited_by_count": 94,
+      "cited_by_count": 90,
       "is_oa": true,
       "oa_url": "https://www.nature.com/articles/s41467-018-04451-x.pdf",
       "volume": "9",
@@ -1359,7 +1545,7 @@
           "is_self": false
         }
       ],
-      "abstract": "Abstract Background. By SNP genotyping and RNA sequencing of 471 normal prostate samples, we recently created a prostate tissue-based eQTL dataset and identified significant eQTL signals at 51 prostate cancer risk loci. To functionally characterize these risk SNPs, we developed a massively parallel sequencing technology to screen SNPs for their allele-dependent protein binding differences. We combined this technology (called SNPs-seq) with another high throughput assay (called STARR-seq) to screen the risk loci with significant prostate-specific eQTL signals. Methods. To select candidate functional SNPs in eQTL regions, we took advantage of existing epigenomic datasets and available tools including ENCODE, HaploReg, and Regulome. For all selected SNPs, we first made allele-specific double-strand oligos and performed DNA-protein binding assays. We then performed sequencing analysis on the protein-bound DNA oligos and determined allele-specific protein binding differences. To evaluate reproducibility of SNPs-seq, we performed each assay in duplicates. We cloned SNPs-seq screened SNP regions showing allele-specific protein binding differences into the STARR-seq vector to further determine allele-specific enhancer activities. Finally, we performed EMSA and luciferase reporter assays to validate a set of promising candidate SNPs. Results. From 51 risk loci with strong eQTL signals, we selected 374 SNPs with strong indication of regulatory potential, as evidenced by overlapping with epigenomic marks. When comparing technical duplicates, sequence read counts from the SNPs-seq showed significant correlation with r2>=0.99. By normalizing input controls, we found 101 of the 374 SNPs showing significant allelic protein binding differences (>=1.5-fold binding difference between variant and reference alleles). Interestingly, three published functional SNPs (rs12769019, rs10993994, and rs4907792) were also among the significant SNPs, validating SNPs-seq as functional SNP screening tool. To further validate the candidate SNPs from SNPs-seq, we applied STARR-seq and tested the 101 SNPs-containing sequences (371-686bp) in LNCaP cell line under androgen treatment. This analysis revealed 11 SNPs that not only demonstrated enhancer/repressor activity but also functioned with allelic differences. EMSA and luciferase reporter assays confirmed 6 SNPs with allele-dependent enhancer/repressor activity. Conclusions. We developed a high throughput sequencing-based technology to screen large number candidate SNPs for their allelic protein binding differences. The SNPs-seq coupled with STARR-seq will provide a powerful strategy for functionally characterizing risk loci in prostate cancer and other common diseases. Further understanding genetic role of prostate cancer etiology may facilitate the translation of population-based discovery into biological mechanisms and eventually benefit clinical practice. Citation Format: Peng Zhang, Jing Zhu, Sufyan Suleman, Yong-Chen Guo, Mei-Jun Du, Li-Dong Wang, Gong-Hong Wei, Liang Wang. Functional characterization of prostate cancer risk loci by SNPs-seq and STARR-seq [abstract]. In: Proceedings of the American Association for Cancer Research Annual Meeting 2017; 2017 Apr 1-5; Washington, DC. Philadelphia (PA): AACR; Cancer Res 2017;77(13 Suppl):Abstract nr 1280. doi:10.1158/1538-7445.AM2017-1280",
+      "abstract": "Background. By SNP genotyping and RNA sequencing of 471 normal prostate samples, we recently created a prostate tissue-based eQTL dataset and identified significant eQTL signals at 51 prostate cancer risk loci. To functionally characterize these risk SNPs, we developed a massively parallel sequencing technology to screen SNPs for their allele-dependent protein binding differences. We combined this technology (called SNPs-seq) with another high throughput assay (called STARR-seq) to screen the risk loci with significant prostate-specific eQTL signals. Methods. To select candidate functional SNPs in eQTL regions, we took advantage of existing epigenomic datasets and available tools including ENCODE, HaploReg, and Regulome. For all selected SNPs, we first made allele-specific double-strand oligos and performed DNA-protein binding assays. We then performed sequencing analysis on the protein-bound DNA oligos and determined allele-specific protein binding differences. To evaluate reproducibility of SNPs-seq, we performed each assay in duplicates. We cloned SNPs-seq screened SNP regions showing allele-specific protein binding differences into the STARR-seq vector to further determine allele-specific enhancer activities. Finally, we performed EMSA and luciferase reporter assays to validate a set of promising candidate SNPs. Results. From 51 risk loci with strong eQTL signals, we selected 374 SNPs with strong indication of regulatory potential, as evidenced by overlapping with epigenomic marks. When comparing technical duplicates, sequence read counts from the SNPs-seq showed significant correlation with r2>=0.99. By normalizing input controls, we found 101 of the 374 SNPs showing significant allelic protein binding differences (>=1.5-fold binding difference between variant and reference alleles). Interestingly, three published functional SNPs (rs12769019, rs10993994, and rs4907792) were also among the significant SNPs, validating SNPs-seq as functional SNP screening tool. To further validate the candidate SNPs from SNPs-seq, we applied STARR-seq and tested the 101 SNPs-containing sequences (371-686bp) in LNCaP cell line under androgen treatment. This analysis revealed 11 SNPs that not only demonstrated enhancer/repressor activity but also functioned with allelic differences. EMSA and luciferase reporter assays confirmed 6 SNPs with allele-dependent enhancer/repressor activity. Conclusions. We developed a high throughput sequencing-based technology to screen large number candidate SNPs for their allelic protein binding differences. The SNPs-seq coupled with STARR-seq will provide a powerful strategy for functionally characterizing risk loci in prostate cancer and other common diseases. Further understanding genetic role of prostate cancer etiology may facilitate the translation of population-based discovery into biological mechanisms and eventually benefit clinical practice. Citation Format: Peng Zhang, Jing Zhu, Sufyan Suleman, Yong-Chen Guo, Mei-Jun Du, Li-Dong Wang, Gong-Hong Wei, Liang Wang. Functional characterization of prostate cancer risk loci by SNPs-seq and STARR-seq [abstract]. In: Proceedings of the American Association for Cancer Research Annual Meeting 2017; 2017 Apr 1-5; Washington, DC. Philadelphia (PA): AACR; Cancer Res 2017;77(13 Suppl):Abstract nr 1280. doi:10.1158/1538-7445.AM2017-1280",
       "cited_by_count": 0,
       "is_oa": false,
       "oa_url": null,
@@ -1396,6 +1582,28 @@
     }
   ],
   "archives": [
+    {
+      "id": "10.5281/zenodo.21420134",
+      "doi": "10.5281/zenodo.21420134",
+      "title": "IsletCalc: Calculators for Insulin and Glucagon Release Indices",
+      "type": "software",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "authors": [
+        {
+          "name": "Sufyan Suleman",
+          "is_self": true
+        }
+      ],
+      "abstract": "Facilitates the calculation of validated pancreatic islet hormone-release indices from fasting and oral glucose tolerance test (OGTT) measurements. Provides beta-cell insulin release indices (including HOMA-beta, corrected insulin response, Stumvoll first-phase index, BIGTT-AIR, and disposition indices), alongside alpha-cell glucagon release and glucagon resistance indices.",
+      "cited_by_count": 0,
+      "is_oa": true,
+      "oa_url": "https://doi.org/10.5281/zenodo.21420133",
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "openalex_id": "https://openalex.org/W7169541956"
+    },
     {
       "id": "10.5281/zenodo.20672940",
       "doi": "10.5281/zenodo.20672940",
@@ -1434,11 +1642,11 @@
       "abstract": "Formula & unit bug fixes fasting_is() — HOMA_IR_inv and FIRI now use raw mmol/L glucose (were ~18× too large); QUICKI now uses log10 (Katz 2000). ogtt_is() — Cederholm_index uses raw mmol/L glucose, removing a double unit conversion. glycemic_markers() — SPISE and METS_IR now convert inputs to mg/dL internally, as their definitions and validated cut-offs require. liver_fat_markers() — NAFLD_LFS codes type-2 diabetes as yes = 2 (Kotronen 2009). renal_markers() — eGFR_combined uses the Inker 2012 creatinine α and the correct female (×0.969) and Black (×1.08) multipliers. ckd_stage() — KDIGO risk heatmap corrected: G1/G2 + A3 → High; G3a + A3 → Very High. kidney_failure_risk() — KFRE reimplemented per Tangri 2011 (non-North-American calibration). obesity_indices() — BRI uses π (not 2π) in the eccentricity ratio (Thomas 2013). Documentation AIP unit clarifications for atherogenic_indices() and cvd_marker_aip() (inputs in mmol/L). Internal Fixed the Fedora CRAN check failure in test-frailty_index (now mocks the internal di gatekeeper directly via local_mocked_bindings) — the issue that caused archival. Removed a deprecated dplyr::case_when() pattern in obesity_indices() (dplyr ≥ 1.2.0). Full details and references: NEWS.md Full Changelog: https://github.com/sufyansuleman/HealthMarkers/compare/v0.1.3...v0.1.4",
       "cited_by_count": 0,
       "is_oa": true,
-      "oa_url": "https://doi.org/10.5281/zenodo.20668335",
+      "oa_url": "https://doi.org/10.5281/zenodo.20668334",
       "volume": null,
       "issue": null,
       "pages": null,
-      "openalex_id": "https://openalex.org/W7164573715"
+      "openalex_id": "https://openalex.org/W7164571133"
     },
     {
       "id": "10.5281/zenodo.20647743",
@@ -1456,11 +1664,11 @@
       "abstract": "This release corrects several insulin sensitivity index formulas after verifying each against its original publication and Table 2 of the package's source paper (Suleman 2024). Computed values for the affected indices change relative to 0.0.1, see below. ⚠️ Formula corrections (change computed values) VAI_Men_inv / VAI_Women_inv: Fixed the denominator grouping so waist is divided by the full (constant + slope * BMI) term, and switched triglycerides/HDL-C to mmol/L as required by the original constants (Amato 2010, doi:10.2337/dc09-1825). Previous values were substantially off. LAP_Men_inv / LAP_Women_inv: Triglycerides now used in mmol/L (Kahn 2005, doi:10.1186/1471-2261-5-26); previous mg/dL values were inflated ~88.6x. McAuley_index: Triglycerides now used in mmol/L (McAuley 2001, doi:10.2337/diacare.24.3.460). Avignon_Sim: Now computed as the data-driven weighted mean (w * Si0 + Si120) / 2, where w = mean(Si120) / mean(Si0), matching Table 2 of Avignon 1999 (doi:10.1038/sj.ijo.0800864). This index now depends on the full sample. The previous expression returned an invalid, dataset-wide collapsed value. Matsuda_ISI: Mean glucose/insulin terms now use the same units (mg/dL, µU/mL) as the fasting terms, fixing a unit mismatch (Matsuda & DeFronzo 1999, doi:10.2337/diacare.22.9.1462). BigttSi: Corrected the 30-minute insulin coefficient from 0.000565 to 0.000556 (Hansen 2007, doi:10.2337/dc06-1240). Homa_IR_inv: Now uses glucose in mmol/L, giving the standard HOMA-IR (Matthews 1985, doi:10.1007/BF00280883); previous mg/dL-based values were ~18x too large. Maintenance Homa_IR_inv and HOMA_IR_rev_inv are both retained as separate columns; after the units fix they return the same standard HOMA-IR value. Removed library() calls from package source (imports handled via NAMESPACE); dropped the unused tidyr dependency. Documentation now states the correct triglyceride (* 88.57) and HDL-C (* 38.67) unit-conversion factors and fixes a reversed insulin-conversion comment. Added a citation for the package's source publication (Suleman 2024, doi:10.1210/clinem/dgae275) to DESCRIPTION. Submission status This version has been submitted to CRAN.",
       "cited_by_count": 0,
       "is_oa": true,
-      "oa_url": "https://doi.org/10.5281/zenodo.20647743",
+      "oa_url": "https://doi.org/10.5281/zenodo.20647742",
       "volume": null,
       "issue": null,
       "pages": null,
-      "openalex_id": "https://openalex.org/W7164330134"
+      "openalex_id": "https://openalex.org/W7164374154"
     },
     {
       "id": "10.5281/zenodo.20657622",

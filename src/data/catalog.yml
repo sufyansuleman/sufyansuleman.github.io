@@ -52,6 +52,7 @@ items:
       site: https://sufyansuleman.github.io/IsletCalc/
       docs: https://sufyansuleman.github.io/IsletCalc/
       github: https://github.com/sufyansuleman/IsletCalc
+      doi: https://doi.org/10.5281/zenodo.21420134
     cover:
       what: "Surrogate indices of pancreatic islet hormone release"
       audience: "Researchers analysing fasting and OGTT measurements"

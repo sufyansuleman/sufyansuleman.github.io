@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Badge from '../components/Badge.astro';
-import { getOutputs, countByType, outputTypes } from '../lib/outputs';
+import { getOutputs, countByType, outputTypes, typeKey } from '../lib/outputs';
 
 const rows = getOutputs();
 const counts = countByType(rows);
@@ -12,21 +12,20 @@ const counts = countByType(rows);
   <section class="container-x py-20">
     <SectionHeader
       title="Outputs"
-      lede="Everything I have produced in one list, newest first: papers, software, courses and data. Essays and books are under Writing."
+      lede="Everything I have produced in one list, newest first: journal articles, conference abstracts, software and courses. Select a type to filter, select it again to show everything. Essays and books are under Writing."
     />
 
     <div id="type-chips" class="mt-8 hidden flex-wrap gap-2" role="group" aria-label="Filter by type">
-      <button type="button" class="type-chip rounded-full border border-line px-3 py-1 text-xs font-medium text-ink dark:border-[#233049] dark:text-white" data-type="all" aria-pressed="true">All ({rows.length})</button>
       {outputTypes.filter((t) => counts[t] > 0).map((t) => (
-        <button type="button" class="type-chip rounded-full border border-line px-3 py-1 text-xs font-medium text-ink dark:border-[#233049] dark:text-white" data-type={t.toLowerCase()} aria-pressed="false">{t} ({counts[t]})</button>
+        <button type="button" class="type-chip rounded-full border border-line px-3 py-1 text-xs font-medium text-ink dark:border-[#233049] dark:text-white" data-type={typeKey(t)} aria-pressed="false">{t} ({counts[t]})</button>
       ))}
     </div>
 
     <ul id="output-list" class="mt-8">
       {rows.map((r) => (
-        <li class="flex gap-4 border-b border-line py-5 last:border-b-0 dark:border-[#233049]" data-type={r.type.toLowerCase()}>
-          <div class="hidden w-28 shrink-0 sm:block">
-            <Badge variant={r.type === 'Publication' ? 'accent' : 'neutral'}>{r.type}</Badge>
+        <li class="flex gap-4 border-b border-line py-5 last:border-b-0 dark:border-[#233049]" data-type={typeKey(r.type)}>
+          <div class="hidden w-36 shrink-0 sm:block">
+            <Badge variant={r.type === 'Journal article' ? 'accent' : 'neutral'}>{r.type}</Badge>
           </div>
           <div class="min-w-0 flex-1">
             <h3 class="text-base font-semibold leading-snug text-ink dark:text-white">
@@ -80,6 +79,11 @@ const counts = countByType(rows);
     chipBar.classList.add('flex');
     const wanted = new URLSearchParams(location.search).get('type')?.toLowerCase() ?? 'all';
     setType(chips.some((c) => c.dataset.type === wanted) ? wanted : 'all');
-    for (const chip of chips) chip.addEventListener('click', () => setType(chip.dataset.type ?? 'all'));
+    // Clicking the active chip again clears the filter and shows everything.
+    for (const chip of chips)
+      chip.addEventListener('click', () => {
+        const t = chip.dataset.type ?? 'all';
+        setType(chip.getAttribute('aria-pressed') === 'true' ? 'all' : t);
+      });
   }
 </script>

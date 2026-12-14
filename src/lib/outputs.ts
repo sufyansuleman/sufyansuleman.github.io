@@ -2,9 +2,9 @@ import { allItems, type CatalogItem } from './catalog';
 import { getPublications, getArchives, isConference, type Publication } from './publications';
 import { profile } from './data';
 
-export type OutputType = 'Publication' | 'Software' | 'Course' | 'Dataset' | 'Archive';
+export type OutputType = 'Journal article' | 'Conference abstract' | 'Software' | 'Course' | 'Dataset' | 'Archive';
 
-export const outputTypes: OutputType[] = ['Publication', 'Software', 'Course', 'Dataset', 'Archive'];
+export const outputTypes: OutputType[] = ['Journal article', 'Conference abstract', 'Software', 'Course', 'Archive'];
 
 export interface Output {
   id: string;
@@ -28,9 +28,9 @@ export function pubToOutput(pub: Publication): Output {
   const { href, external } = publicationHref(pub);
   return {
     id: `pub:${pub.id}`,
-    type: 'Publication',
+    type: isConference(pub) ? 'Conference abstract' : 'Journal article',
     title: pub.title,
-    description: [pub.journal, isConference(pub) ? 'Conference paper' : null].filter(Boolean).join(', '),
+    description: pub.journal ?? '',
     year: pub.year,
     href,
     external
@@ -82,7 +82,7 @@ export function getOutputs(): Output[] {
       external: true
     }));
 
-  const typeByCategory = { tool: 'Software', course: 'Course', dataset: 'Dataset' } as const;
+  const typeByCategory = { tool: 'Software', course: 'Course' } as const;
   const catalogRows: Output[] = items.flatMap((item) =>
     item.categories
       .filter((c): c is keyof typeof typeByCategory => c in typeByCategory)
@@ -100,4 +100,9 @@ export function countByType(rows: Output[]): Record<OutputType, number> {
   const out = Object.fromEntries(outputTypes.map((t) => [t, 0])) as Record<OutputType, number>;
   for (const r of rows) out[r.type] += 1;
   return out;
+}
+
+// URL- and attribute-safe key for a type, e.g. 'Journal article' -> 'journal-article'.
+export function typeKey(t: OutputType): string {
+  return t.toLowerCase().replace(/\s+/g, '-');
 }

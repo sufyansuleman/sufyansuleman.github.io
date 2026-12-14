@@ -1,7 +1,7 @@
 ---
 import Badge from './Badge.astro';
 import ButtonLink from './ButtonLink.astro';
-import type { Publication } from '../lib/publications';
+import { isConference, type Publication } from '../lib/publications';
 
 interface Props {
   pub: Publication;
@@ -36,7 +36,7 @@ const hiddenCount = pub.authors.length - visibleAuthors.length - (selfOutsideVis
 <li class="flex gap-4 border-b border-line py-6 dark:border-[#233049] last:border-b-0" data-year={pub.year ?? ''} data-topics={pub.topics.join('|')}>
   <div class="hidden w-24 shrink-0 flex-col items-start gap-1 sm:flex">
     {compact && <span class="text-lg font-semibold text-primary dark:text-white">{pub.year ?? ''}</span>}
-    <span class="text-[11px] uppercase tracking-wide text-muted">{typeLabels[pub.type] ?? pub.type}</span>
+    <span class="text-[11px] uppercase tracking-wide text-muted">{isConference(pub) ? 'Conference abstract' : (typeLabels[pub.type] ?? pub.type)}</span>
   </div>
 
   <div class="min-w-0 flex-1">

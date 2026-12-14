@@ -15,7 +15,6 @@ import { latest, countArticles, countConference } from '../lib/publications';
 
 const tools = getItems('tool');
 const courses = getItems('course');
-const datasets = getItems('dataset');
 const latestPubs = latest(3);
 const activeProjects = projects.filter((p) => p.status === 'active');
 
@@ -152,38 +151,6 @@ function toolMeta(item: (typeof tools)[number]): string {
     </div>
   </section>
 
-  {datasets.length > 0 && (
-    <section class="container-x py-16">
-      <SectionHeader title="Data" />
-      <ul class="mt-8 divide-y divide-line dark:divide-[#233049]">
-        {datasets.map((item) => {
-          const internal = item.categories.includes('tool');
-          const href = internal ? `/tools/${item.urlSlug}/` : (item.links.site ?? item.links.launch ?? item.links.github ?? '#');
-          return (
-            <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-              <div class="min-w-0">
-                <a
-                  href={href}
-                  class="font-semibold text-primary hover:text-accent dark:text-white"
-                  target={internal ? undefined : '_blank'}
-                  rel={internal ? undefined : 'noopener noreferrer'}
-                >{item.title}</a>
-                <p class="text-sm text-muted">{item.tagline}</p>
-              </div>
-              {item.links.doi && (
-                <a href={item.links.doi} target="_blank" rel="noopener noreferrer" class="text-sm text-accent hover:text-accent-hover">
-                  {item.links.doi.replace('https://doi.org/', '')}
-                </a>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <div class="mt-6">
-        <ButtonLink href="/outputs/?type=dataset" variant="ghost">All data</ButtonLink>
-      </div>
-    </section>
-  )}
 
   <section class="container-x py-16">
     <SectionHeader title="Writing" />
