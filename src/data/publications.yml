@@ -42,9 +42,23 @@ entries:
   "10.1007/s00251-022-01278-1": { topics: [Rare disease genetics] }
   "10.1007/s10048-022-00692-7": { topics: [Rare disease genetics] }
   "10.1016/j.cell.2018.06.003": { topics: [Cancer genetics] }
-  "10.1158/0008-5472.CAN-17-1721": { topics: [Cancer genetics] }
+  "10.1158/0008-5472.can-17-1721": { topics: [Cancer genetics] }
   "10.1038/s41467-018-04451-x": { topics: [Cancer genetics] }
   "10.1158/1538-7445.am2017-1280": { topics: [Cancer genetics], type: conference-paper }
   "10.1016/j.ajur.2017.04.003": { topics: [Cancer genetics], journal: "Asian Journal of Urology" }
   "orcid:217864455": { topics: [Psychiatric genomics, Obesity] }
   "orcid:217864456": { topics: [Psychiatric genomics, Obesity] }
+  # World Congress of Psychiatric Genetics 2026 abstracts, published in a European
+  # Neuropsychopharmacology supplement; ORCID types them as journal articles.
+  "10.1016/j.euroneuro.2026.113425":
+    type: conference-paper
+    title: "Dissecting the shared genetic architecture of weight-related phenotypes across psychiatric conditions"
+    topics: [Psychiatric genomics, Obesity]
+  "10.1016/j.euroneuro.2026.113138":
+    type: conference-paper
+    title: "Large genome-wide analyses highlight shared biological mechanisms of depression and body mass index"
+    topics: [Psychiatric genomics, Obesity]
+  "10.1016/j.euroneuro.2026.113132":
+    type: conference-paper
+    title: "Unravelling the shared genetics and biological mechanisms of ADHD and obesity"
+    topics: [Psychiatric genomics, Obesity]
