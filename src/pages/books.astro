@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+
+const book = {
+  title: 'Similar Yet Different',
+  subtitle: 'An Introduction to Human Genetics',
+  cover: '/covers/genetics-intro.jpg',
+  url: 'https://sufyansuleman.github.io/genetics-intro/',
+  source: 'https://github.com/sufyansuleman/genetics-intro',
+  doi: '10.5281/zenodo.25637167',
+  version: '1.0.0',
+  year: 2026
+};
+---
+
+<Base title="Books" description={`${book.title}: ${book.subtitle}. A free textbook by Sufyan Suleman.`}>
+  <section class="container-x py-20">
+    <SectionHeader page title="Books" lede="Open textbooks, free to read online." />
+
+    <article class="mt-12 grid max-w-4xl gap-8 rounded-2xl border border-line bg-white p-6 sm:grid-cols-[12rem_1fr] sm:p-8 dark:border-[#233049] dark:bg-[#111A2E]">
+      <a href={book.url} target="_blank" rel="noopener noreferrer" class="block w-40 sm:w-48">
+        <img
+          src={book.cover}
+          alt="Book cover. Two faces in profile look at each other, one blue and one orange, with a DNA double helix in the space between them."
+          width="600"
+          height="849"
+          loading="lazy"
+          class="w-full rounded-lg border border-line shadow-sm dark:border-[#233049]"
+        />
+      </a>
+
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">{book.title}</h2>
+        <p class="mt-1 text-lg text-muted">{book.subtitle}</p>
+
+        <div class="mt-5 space-y-3 text-base leading-relaxed text-ink dark:text-[#E5EAF2]">
+          <p>A free introduction to human genetics, from DNA to families, populations and society, with interactive models. Written for readers with no background in biology.</p>
+        </div>
+
+        <p class="mt-4 text-sm text-muted">14 chapters · Online, PDF and EPUB · CC BY-NC-SA 4.0 · Version {book.version}, {book.year}</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <ButtonLink href={book.url} icon="lucide:book-open" external>Read the book</ButtonLink>
+          <ButtonLink href={book.source} variant="secondary" icon="lucide:github" external>Source</ButtonLink>
+        </div>
+
+        <p class="mt-6 border-t border-line pt-4 text-sm text-muted dark:border-[#233049]">
+          <span class="font-medium text-ink dark:text-[#E5EAF2]">Cite as:</span>{' '}
+          Suleman S. {book.title}: {book.subtitle}. Zenodo; {book.year}.{' '}
+          <a href={`https://doi.org/${book.doi}`} class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">doi:{book.doi}</a>
+        </p>
+      </div>
+    </article>
+  </section>
+</Base>

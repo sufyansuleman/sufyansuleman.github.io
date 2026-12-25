@@ -8,5 +8,6 @@ export const nav: NavItem[] = [
   { label: 'Publications', href: '/publications/' },
   { label: 'Software', href: '/tools/' },
   { label: 'Teaching', href: '/courses/' },
+  { label: 'Books', href: '/books/' },
   { label: 'CV', href: '/cv/' }
 ];

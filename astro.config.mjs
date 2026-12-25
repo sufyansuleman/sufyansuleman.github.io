@@ -17,7 +17,6 @@ export default defineConfig({
     '/capabilities/': '/research/',
     '/projects/': '/research/',
     '/essays/': '/writing/',
-    '/books/': '/writing/',
     '/contact/': '/cv/',
     '/about/journey/': '/cv/'
   },
