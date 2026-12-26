@@ -58,15 +58,15 @@ research_areas:
     link: /tools/
 
 languages:
+  - language: "Urdu"
+    level: "Native"
+  - language: "Punjabi"
+    level: "Native"
   - language: "English"
     level: "Fluent"
   - language: "Persian"
     level: "Fluent"
   - language: "Danish"
     level: "Conversational"
-  - language: "Urdu"
-    level: "Native"
-  - language: "Punjabi"
-    level: "Native"
   - language: "Arabic"
     level: "Basic"
