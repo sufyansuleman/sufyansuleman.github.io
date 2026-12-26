@@ -3,55 +3,113 @@ import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ButtonLink from '../components/ButtonLink.astro';
 
-const book = {
-  title: 'Similar Yet Different',
-  subtitle: 'An Introduction to Human Genetics',
-  cover: '/covers/genetics-intro.jpg',
-  url: 'https://sufyansuleman.github.io/genetics-intro/',
-  source: 'https://github.com/sufyansuleman/genetics-intro',
-  doi: '10.5281/zenodo.25637167',
-  version: '1.0.0',
-  year: 2026
-};
+interface Book {
+  title: string;
+  titleNative?: { text: string; lang: string; dir: 'rtl' | 'ltr' };
+  subtitle: string;
+  // Optional: without a cover a typographic placeholder is shown.
+  cover?: { src: string; width: number; height: number; alt: string };
+  description: string;
+  meta: string;
+  read: { href: string; external: boolean };
+  source?: string;
+  cite?: string;
+  doi?: string;
+}
+
+const books: Book[] = [
+  {
+    title: 'Similar Yet Different',
+    subtitle: 'An Introduction to Human Genetics',
+    cover: {
+      src: '/covers/genetics-intro.jpg',
+      width: 600,
+      height: 849,
+      alt: 'Book cover. Two faces in profile look at each other, one blue and one orange, with a DNA double helix in the space between them.'
+    },
+    description:
+      'A free introduction to human genetics, from DNA to families, populations and society, with interactive models. Written for readers with no background in biology.',
+    meta: 'English · 14 chapters · Online, PDF and EPUB · CC BY-NC-SA 4.0 · Version 1.0.0, 2026',
+    read: { href: 'https://sufyansuleman.github.io/genetics-intro/', external: true },
+    source: 'https://github.com/sufyansuleman/genetics-intro',
+    cite: 'Suleman S. Similar Yet Different: An Introduction to Human Genetics. Zenodo; 2026.',
+    doi: '10.5281/zenodo.25637167'
+  },
+  {
+    title: 'Mizaj Shanasi',
+    titleNative: { text: 'مزاج شناسی', lang: 'ur', dir: 'rtl' },
+    subtitle: 'Temperament in traditional medicine, an Urdu translation',
+    cover: {
+      src: '/covers/mizaj-shanasi.jpg',
+      width: 600,
+      height: 960,
+      alt: 'Book cover of Mizaj Shanasi. A head in profile filled with a spiral in four colours, with the names of the four humours around it in Urdu.'
+    },
+    description:
+      "My Urdu translation of Ustad Taleqani's Persian work on temperament in traditional medicine, translated with the author's permission.",
+    meta: 'Urdu · 9 chapters · Read online',
+    read: { href: '/books/mizaj-shanasi/', external: false }
+  }
+];
 ---
 
-<Base title="Books" description={`${book.title}: ${book.subtitle}. A free textbook by Sufyan Suleman.`}>
+<Base title="Books" description="Books by Sufyan Suleman: Similar Yet Different, an introduction to human genetics, and Mizaj Shanasi.">
   <section class="container-x py-20">
-    <SectionHeader page title="Books" lede="Open textbooks, free to read online." />
+    <SectionHeader page title="Books" lede="Books I have written or translated, free to read online." />
 
-    <article class="mt-12 grid max-w-4xl gap-8 rounded-2xl border border-line bg-white p-6 sm:grid-cols-[12rem_1fr] sm:p-8 dark:border-[#233049] dark:bg-[#111A2E]">
-      <a href={book.url} target="_blank" rel="noopener noreferrer" class="block w-40 sm:w-48">
-        <img
-          src={book.cover}
-          alt="Book cover. Two faces in profile look at each other, one blue and one orange, with a DNA double helix in the space between them."
-          width="600"
-          height="849"
-          loading="lazy"
-          class="w-full rounded-lg border border-line shadow-sm dark:border-[#233049]"
-        />
-      </a>
+    <div class="mt-12 max-w-4xl space-y-8">
+      {books.map((book) => (
+        <article class="grid gap-8 rounded-2xl border border-line bg-white p-6 sm:grid-cols-[12rem_1fr] sm:p-8 dark:border-[#233049] dark:bg-[#111A2E]">
+          <a
+            href={book.read.href}
+            target={book.read.external ? '_blank' : undefined}
+            rel={book.read.external ? 'noopener noreferrer' : undefined}
+            class="block w-40 sm:w-48"
+          >
+            {book.cover ? (
+              <img
+                src={book.cover.src}
+                alt={book.cover.alt}
+                width={book.cover.width}
+                height={book.cover.height}
+                loading="lazy"
+                class="w-full rounded-lg border border-line shadow-sm dark:border-[#233049]"
+              />
+            ) : (
+              <div class="flex aspect-[1/1.414] w-full flex-col items-center justify-center gap-3 rounded-lg border border-line bg-surface p-4 text-center shadow-sm dark:border-[#233049] dark:bg-[#0B1324]">
+                {book.titleNative && (
+                  <p class="text-3xl font-semibold text-primary dark:text-white" lang={book.titleNative.lang} dir={book.titleNative.dir}>{book.titleNative.text}</p>
+                )}
+                <p class="text-sm font-medium text-muted">{book.title}</p>
+              </div>
+            )}
+          </a>
 
-      <div>
-        <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">{book.title}</h2>
-        <p class="mt-1 text-lg text-muted">{book.subtitle}</p>
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">{book.title}</h2>
+            {book.titleNative && (
+              <p class="mt-1 text-left text-xl text-primary dark:text-white" lang={book.titleNative.lang} dir={book.titleNative.dir}>{book.titleNative.text}</p>
+            )}
+            <p class="mt-1 text-lg text-muted">{book.subtitle}</p>
 
-        <div class="mt-5 space-y-3 text-base leading-relaxed text-ink dark:text-[#E5EAF2]">
-          <p>A free introduction to human genetics, from DNA to families, populations and society, with interactive models. Written for readers with no background in biology.</p>
-        </div>
+            <p class="mt-5 text-base leading-relaxed text-ink dark:text-[#E5EAF2]">{book.description}</p>
+            <p class="mt-4 text-sm text-muted">{book.meta}</p>
 
-        <p class="mt-4 text-sm text-muted">14 chapters · Online, PDF and EPUB · CC BY-NC-SA 4.0 · Version {book.version}, {book.year}</p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <ButtonLink href={book.read.href} icon="lucide:book-open" external={book.read.external}>Read the book</ButtonLink>
+              {book.source && <ButtonLink href={book.source} variant="secondary" icon="lucide:github" external>Source</ButtonLink>}
+            </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <ButtonLink href={book.url} icon="lucide:book-open" external>Read the book</ButtonLink>
-          <ButtonLink href={book.source} variant="secondary" icon="lucide:github" external>Source</ButtonLink>
-        </div>
-
-        <p class="mt-6 border-t border-line pt-4 text-sm text-muted dark:border-[#233049]">
-          <span class="font-medium text-ink dark:text-[#E5EAF2]">Cite as:</span>{' '}
-          Suleman S. {book.title}: {book.subtitle}. Zenodo; {book.year}.{' '}
-          <a href={`https://doi.org/${book.doi}`} class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">doi:{book.doi}</a>
-        </p>
-      </div>
-    </article>
+            {book.cite && book.doi && (
+              <p class="mt-6 border-t border-line pt-4 text-sm text-muted dark:border-[#233049]">
+                <span class="font-medium text-ink dark:text-[#E5EAF2]">Cite as:</span>{' '}
+                {book.cite}{' '}
+                <a href={`https://doi.org/${book.doi}`} class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">doi:{book.doi}</a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
 </Base>
