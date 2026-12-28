@@ -1,18 +1,6 @@
 {
-  "fetched_at": "2026-12-28T20:09:03.375Z",
+  "fetched_at": "2026-12-28T21:45:58.388Z",
   "repos": {
-    "basic_statistics": {
-      "description": "This course provides an introduction to basic statistics, tailored for PhD students and beyond. However, individuals at all levels may find it beneficial.",
-      "language": "TeX",
-      "homepage": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-12-02T17:25:51Z",
-      "topics": [],
-      "html_url": "https://github.com/sufyansuleman/basic_statistics",
-      "archived": false,
-      "private": false
-    },
     "cdisc-with-r": {
       "description": null,
       "language": "R",
@@ -111,13 +99,25 @@
     },
     "R_analysis": {
       "description": "Data Analysis with R, a free course for researchers in biology and health",
-      "language": null,
+      "language": "JavaScript",
       "homepage": "https://sufyansuleman.github.io/R_analysis/",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-28T19:29:13Z",
+      "pushed_at": "2026-12-28T21:36:27Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/R_analysis",
+      "archived": false,
+      "private": false
+    },
+    "R_basic": {
+      "description": "This is an R course designed for beginners to learn R and do simple data analysis. ",
+      "language": "JavaScript",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-28T21:35:43Z",
+      "topics": [],
+      "html_url": "https://github.com/sufyansuleman/R_basic",
       "archived": false,
       "private": false
     },
@@ -127,9 +127,21 @@
       "homepage": "https://sufyansuleman.github.io/R_research/",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-28T20:05:47Z",
+      "pushed_at": "2026-12-28T21:36:34Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/R_research",
+      "archived": false,
+      "private": false
+    },
+    "R_statistics": {
+      "description": "This course provides an introduction to basic statistics, tailored for PhD students and beyond. However, individuals at all levels may find it beneficial.",
+      "language": "TeX",
+      "homepage": "https://sufyansuleman.github.io/R_statistics/",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-28T21:26:11Z",
+      "topics": [],
+      "html_url": "https://github.com/sufyansuleman/R_statistics",
       "archived": false,
       "private": false
     }

@@ -18,7 +18,8 @@ export default defineConfig({
     '/projects/': '/research/',
     '/essays/': '/writing/',
     '/contact/': '/cv/',
-    '/about/journey/': '/cv/'
+    '/about/journey/': '/cv/',
+    '/courses/basic_statistics/': '/courses/r_statistics/'
   },
 
   vite: {

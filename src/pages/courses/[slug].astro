@@ -13,6 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const series = item.course?.series
+  ? getItems('course')
+      .filter((c) => c.course?.series)
+      .sort((a, b) => a.course!.series!.number - b.course!.series!.number)
+  : [];
 const entry = await getEntry('courses', item.urlSlug);
 const { Content } = entry ? await render(entry) : { Content: null };
 
@@ -78,6 +83,30 @@ const banner = existsSync(new URL(`../../../public/covers/${item.slug}.jpg`, imp
       <div class="prose prose-slate dark:prose-invert max-w-none min-w-0 break-words prose-headings:text-primary dark:prose-headings:text-white prose-h2:mt-10 prose-h2:text-xl prose-a:text-accent prose-pre:rounded-xl prose-pre:overflow-x-auto prose-code:before:content-none prose-code:after:content-none">
         {Content && <Content />}
 
+        {series.length > 1 && (
+          <div class="not-prose mt-12">
+            <h2 class="text-xl font-semibold text-primary dark:text-white">Course series</h2>
+            <p class="mt-2 text-sm text-muted">Each course works on its own. Choose the one that fits you.</p>
+            <ol class="mt-4 space-y-3">
+              {series.map((c) => {
+                const current = c.slug === item.slug;
+                return (
+                  <li class:list={['flex items-center gap-4 rounded-xl border p-4', current ? 'border-accent bg-surface dark:bg-[#0B1220]' : 'border-line dark:border-[#233049]']}>
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">{c.course!.series!.number}</span>
+                    <div>
+                      {current ? (
+                        <span aria-current="page" class="font-semibold text-primary dark:text-white">{c.title}</span>
+                      ) : (
+                        <a href={`/courses/${c.urlSlug}/`} class="font-semibold text-accent hover:text-accent-hover">{c.title}</a>
+                      )}
+                      <p class="text-sm text-muted">{c.course!.series!.forYouIf}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
       </div>
 
       <aside class="h-fit rounded-2xl border border-line bg-white p-6 dark:bg-[#111A2E] dark:border-[#233049] lg:sticky lg:top-24">

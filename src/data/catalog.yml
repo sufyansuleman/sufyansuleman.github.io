@@ -83,12 +83,14 @@ items:
     tags: [R, beginners]
     links:
       site: https://sufyansuleman.github.io/R_basic/
+      github: https://github.com/sufyansuleman/R_basic
       doi: https://doi.org/10.5281/zenodo.20657622
     course:
       level: Introductory
       duration: "8-11 hours"
       audience: Students and researchers new to R
       format: "Self-paced, 3 modules, 10 sessions"
+      series: { number: 1, forYouIf: "You have never used R" }
     manual:
       description: "Introduction to R and RStudio for beginners, from installation to a finished report."
       language: R
@@ -109,11 +111,13 @@ items:
     links:
       site: https://sufyansuleman.github.io/R_analysis/
       github: https://github.com/sufyansuleman/R_analysis
+      doi: https://doi.org/10.5281/zenodo.25729738
     course:
       level: Intermediate
       duration: "17 hours"
       audience: Researchers who know basic R
       format: "Self-paced, 12 sessions"
+      series: { number: 2, forYouIf: "You know the basics and want to analyse your own data" }
     cover:
       what: "From your first spreadsheet to a published paper"
       audience: "Researchers who know basic R"
@@ -130,36 +134,38 @@ items:
     links:
       site: https://sufyansuleman.github.io/R_research/
       github: https://github.com/sufyansuleman/R_research
+      doi: https://doi.org/10.5281/zenodo.25730078
     course:
       level: Intermediate
       duration: "30-90 minutes per case study"
       audience: Researchers in biology and health
       format: "Self-paced, 12 case studies"
+      series: { number: 3, forYouIf: "You want to see whole projects with real data in your field" }
     cover:
       what: "Case studies with real data from biology and health"
       audience: "Researchers in biology and health"
       keyword: "Research"
       motif: casestudies
 
-  - slug: basic_statistics
+  - slug: R_statistics
     category: course
-    title: Basic Statistics
-    tagline: Introduction to statistics for PhD students and beyond
+    title: Statistics with R
+    tagline: Statistics for researchers who analyse their own data
     icon: lucide:bar-chart-3
     featured: false
     tags: [statistics, PhD]
     links:
-      site: https://sufyansuleman.github.io/basic_statistics/
-      github: https://github.com/sufyansuleman/basic_statistics
-      slides: https://sufyansuleman.github.io/basic_statistics/
+      site: https://sufyansuleman.github.io/R_statistics/
+      github: https://github.com/sufyansuleman/R_statistics
       doi: https://doi.org/10.5281/zenodo.20672940
     course:
       level: Introductory
-      audience: PhD students and early-career researchers
-      format: Lecture slides and exercises
+      audience: Researchers in health and life sciences
+      format: "Self-paced, 4 parts"
+      series: { number: 4, forYouIf: "You want to understand the statistics behind your analysis, from p-values to survival analysis" }
     cover:
-      what: "Introduction to statistics for PhD students and beyond"
-      audience: "PhD students and early-career researchers"
+      what: "Statistics for researchers who analyse their own data"
+      audience: "Researchers in health and life sciences"
       keyword: "Statistics"
       motif: stats
 
@@ -173,6 +179,7 @@ items:
     links:
       site: https://sufyansuleman.github.io/cdisc-with-r/
       github: https://github.com/sufyansuleman/cdisc-with-r
+      doi: https://doi.org/10.5281/zenodo.22994995
     course:
       level: Intermediate
       duration: "30 sessions"

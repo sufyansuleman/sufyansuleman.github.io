@@ -32,6 +32,8 @@ interface CatalogCourse {
   duration?: string;
   audience: string;
   format: string;
+  /** Position in the R course series, and who should pick this course. */
+  series?: { number: number; forYouIf: string };
 }
 
 interface CatalogManual {
