@@ -43,7 +43,7 @@ positions:
     end: "2021-06"
     highlights:
       - "GWAS of insulin resistance phenotypes"
-      - "Data preparation and QC pipelines on the Centre's HPC (Porus, later Esrum) and Computerome"
+      - "Data preparation and QC pipelines on the HPC of the Centre (Porus, later Esrum) and on Computerome"
   - title: "Research Assistant, Wei lab (cancer functional genomics)"
     org: "Biocenter Oulu / Oulu University Hospital"
     dept: "Gong-Hong Wei lab"
@@ -131,7 +131,7 @@ software:
     platform: "CRAN / Zenodo"
     url: "https://github.com/sufyansuleman/IsletCalc"
     doi: "10.5281/zenodo.21420133"
-    note: "Insulin release, glucagon release, and glucagon resistance indices, complementing InsuSensCalc's insulin-sensitivity focus"
+    note: "Insulin release, glucagon release, and glucagon resistance indices, complementing the insulin sensitivity indices in InsuSensCalc"
   - name: "MungeSumstats"
     role: "Contributor"
     platform: "CRAN / Bioconductor"

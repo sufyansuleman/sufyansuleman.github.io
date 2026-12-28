@@ -41,7 +41,7 @@ interface CatalogManual {
   note?: string;
 }
 
-export type CoverMotif = 'r' | 'stats' | 'cdisc' | 'trial' | 'heartbeat' | 'curves' | 'islet' | 'scatter' | 'archive';
+export type CoverMotif = 'r' | 'groups' | 'casestudies' | 'stats' | 'cdisc' | 'trial' | 'heartbeat' | 'curves' | 'islet' | 'scatter' | 'archive';
 
 export interface CatalogCover {
   what: string;

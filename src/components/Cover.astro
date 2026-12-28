@@ -77,7 +77,7 @@ const titleFontSize = isFull
         ? 52
         : 60
   : lines.length === 1
-    ? 88
+    ? longestLine > 13 ? 76 : 88
     : longestLine > 22
       ? 60
       : 72;
@@ -116,6 +116,17 @@ const gridId = `cv-grid-${item.slug}`;
 const curveXTicks = [0, 95, 190, 285, 380];
 const curveTickLabels = ['0', '30', '60', '90', '120'];
 const glucosePts: [number, number][] = [[0, 200], [95, 35], [190, 110], [285, 160], [380, 190]];
+// groups motif data: centre x, mean y, point offsets [dx, dy]
+const groupData: { x: number; y: number; pts: [number, number][] }[] = [
+  { x: 75, y: 250, pts: [[-30, -34], [24, -46], [-12, 38], [32, 20], [-34, 12], [10, 58]] },
+  { x: 195, y: 190, pts: [[-28, -48], [30, -22], [-34, 26], [18, 48], [-8, -66], [34, 14]] },
+  { x: 315, y: 115, pts: [[-32, -20], [22, -50], [30, 30], [-22, 44], [-4, 64], [36, -8]] }
+];
+// casestudies motif data: Manhattan-style dots [x, y]
+const manhattanPts: [number, number][] = [
+  [10, 128], [18, 112], [27, 124], [36, 104], [46, 126], [54, 114], [63, 122], [72, 96], [81, 118],
+  [92, 108], [98, 82], [102, 56], [105, 28], [110, 70], [116, 98], [126, 124], [136, 110], [146, 120], [156, 104], [165, 126]
+];
 const insulinPts: [number, number][] = [[0, 215], [95, 170], [190, 95], [285, 140], [380, 175]];
 ---
 
@@ -192,6 +203,63 @@ const insulinPts: [number, number][] = [[0, 215], [95, 170], [190, 95], [285, 14
         <rect x="70" y="100" width="200" height="12" rx="6" class="cv-motif-a" fill-opacity="0.6" />
         <rect x="70" y="130" width="100" height="12" rx="6" class="cv-motif-a" fill-opacity="0.4" />
         <text x="150" y="330" font-size="180" font-weight="700" class="cv-motif-b" text-anchor="middle">R</text>
+      </g>
+    )}
+
+    {cover.motif === 'groups' && (
+      <g>
+        <line x1="0" y1="50" x2="0" y2="350" class="cv-motif-a" stroke-width="4" />
+        <line x1="0" y1="350" x2="385" y2="350" class="cv-motif-a" stroke-width="4" />
+        <polyline points="75,28 75,10 315,10 315,28" class="cv-stroke-a" stroke-width="4" />
+        {groupData.map(({ x, y, pts }, i) => {
+          const cls = i === 2 ? 'cv-motif-b' : 'cv-motif-a';
+          return (
+            <g>
+              {pts.map(([dx, dy]) => (
+                <circle cx={x + dx} cy={y + dy} r="9" class={cls} fill-opacity="0.35" stroke="none" style="stroke: none" />
+              ))}
+              <line x1={x} y1={y - 30} x2={x} y2={y + 30} class={cls} stroke-width="5" />
+              <line x1={x - 16} y1={y - 30} x2={x + 16} y2={y - 30} class={cls} stroke-width="5" />
+              <line x1={x - 16} y1={y + 30} x2={x + 16} y2={y + 30} class={cls} stroke-width="5" />
+              <circle cx={x} cy={y} r="13" class={cls} />
+              <line x1={x} y1="350" x2={x} y2="362" class="cv-motif-a" stroke-width="4" />
+            </g>
+          );
+        })}
+      </g>
+    )}
+
+    {cover.motif === 'casestudies' && (
+      <g>
+        {[[0, 0], [205, 0], [0, 190], [205, 190]].map(([x, y]) => (
+          <rect x={x} y={y} width="180" height="165" rx="14" class="cv-stroke-a" stroke-width="3" stroke-opacity="0.45" />
+        ))}
+        <!-- survival curves -->
+        <path d="M18,24 H52 V44 H88 V62 H124 V76 H162" class="cv-stroke-b" stroke-width="6" />
+        <path d="M18,24 H36 V58 H64 V92 H98 V120 H132 V140 H162" class="cv-stroke-a" stroke-width="6" />
+        <!-- genome-wide association -->
+        <g transform="translate(205,8)">
+          {manhattanPts.map(([x, y]) => (
+            <circle cx={x + 2} cy={y + 6} r="6" class={y < 90 ? 'cv-motif-b' : 'cv-motif-a'} style="stroke: none" />
+          ))}
+        </g>
+        <!-- standard curve -->
+        <g transform="translate(0,190)">
+          <path d="M18,142 C80,138 74,30 162,26" class="cv-stroke-a" stroke-width="5" />
+          {[[26, 141], [56, 124], [82, 86], [108, 50], [146, 29]].map(([x, y]) => (
+            <circle cx={x} cy={y} r="8" class="cv-motif-b" />
+          ))}
+        </g>
+        <!-- estimates with confidence intervals -->
+        <g transform="translate(205,190)">
+          <line x1="66" y1="18" x2="66" y2="147" class="cv-stroke-a" stroke-width="3" stroke-dasharray="7 7" />
+          {[[96, 36, 38], [120, 68, 30], [82, 100, 42], [132, 132, 24]].map(([x, y, w], i) => (
+            <g>
+              <line x1={x - w} y1={y} x2={x + w} y2={y} class={i % 2 ? 'cv-motif-b' : 'cv-motif-a'} stroke-width="5" />
+              <rect x={x - 8} y={y - 8} width="16" height="16" class={i % 2 ? 'cv-motif-b' : 'cv-motif-a'} />
+            </g>
+          ))}
+        </g>
       </g>
     )}
 

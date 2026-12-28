@@ -77,7 +77,7 @@ items:
   - slug: R_basic
     category: course
     title: Getting Started with R
-    tagline: A self-paced introduction to R and RStudio for researchers coming from Stata or Excel
+    tagline: An introduction to R and RStudio for beginners
     icon: lucide:code-2
     featured: false
     tags: [R, beginners]
@@ -86,18 +86,60 @@ items:
       doi: https://doi.org/10.5281/zenodo.20657622
     course:
       level: Introductory
-      duration: "6-9 hours"
-      audience: PhD students and researchers new to R
-      format: "Self-paced, 3 modules, 9 sessions"
+      duration: "8-11 hours"
+      audience: Students and researchers new to R
+      format: "Self-paced, 3 modules, 10 sessions"
     manual:
-      description: "Introduction to R and RStudio: installation, syntax, R Markdown, vectors, data frames, packages, import and visualisation."
+      description: "Introduction to R and RStudio for beginners, from installation to a finished report."
       language: R
       topics: [r, teaching]
     cover:
-      what: "Self-paced introduction to R and RStudio"
-      audience: "Researchers coming from Stata or Excel"
+      what: "Introduction to R and RStudio for beginners"
+      audience: "Students and researchers new to R"
       keyword: "R"
       motif: r
+
+  - slug: R_analysis
+    category: course
+    title: Data Analysis with R
+    tagline: From your first spreadsheet to a published paper
+    icon: lucide:chart-scatter
+    featured: false
+    tags: [R, statistics, data analysis]
+    links:
+      site: https://sufyansuleman.github.io/R_analysis/
+      github: https://github.com/sufyansuleman/R_analysis
+    course:
+      level: Intermediate
+      duration: "17 hours"
+      audience: Researchers who know basic R
+      format: "Self-paced, 12 sessions"
+    cover:
+      what: "From your first spreadsheet to a published paper"
+      audience: "Researchers who know basic R"
+      keyword: "Analysis"
+      motif: groups
+
+  - slug: R_research
+    category: course
+    title: Research with R
+    tagline: Case studies with real data from biology and health
+    icon: lucide:microscope
+    featured: false
+    tags: [R, case studies, biology, health]
+    links:
+      site: https://sufyansuleman.github.io/R_research/
+      github: https://github.com/sufyansuleman/R_research
+    course:
+      level: Intermediate
+      duration: "30-90 minutes per case study"
+      audience: Researchers in biology and health
+      format: "Self-paced, 12 case studies"
+    cover:
+      what: "Case studies with real data from biology and health"
+      audience: "Researchers in biology and health"
+      keyword: "Research"
+      motif: casestudies
 
   - slug: basic_statistics
     category: course
@@ -124,7 +166,7 @@ items:
   - slug: cdisc-with-r
     category: course
     title: CDISC with R
-    tagline: Build SDTM and ADaM datasets from raw trial exports, 30 hands-on sessions
+    tagline: Build SDTM and ADaM datasets from raw trial exports in 30 sessions
     icon: lucide:database
     featured: true
     tags: [CDISC, clinical trials, R]
@@ -154,7 +196,7 @@ items:
       site: https://sufyansuleman.github.io/platform-trial-data-management/
       github: https://github.com/sufyansuleman/platform-trial-data-management
     manual:
-      note: "Demonstration project modelled on a Rigshospitalet adaptive trial; not commissioned work."
+      note: "Demonstration project modelled on a Rigshospitalet adaptive trial. It is not commissioned work."
     cover:
       what: "Reference pipeline for multi-site trial data"
       audience: "Trial data managers and statisticians"

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-10-12T09:32:29.988Z",
+  "fetched_at": "2026-12-28T20:09:03.375Z",
   "repos": {
     "basic_statistics": {
       "description": "This course provides an introduction to basic statistics, tailored for PhD students and beyond. However, individuals at all levels may find it beneficial.",
@@ -7,7 +7,7 @@
       "homepage": null,
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-06-16T19:05:54Z",
+      "pushed_at": "2026-12-02T17:25:51Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/basic_statistics",
       "archived": false,
@@ -42,8 +42,8 @@
       "language": "R",
       "homepage": "https://sufyansuleman.github.io/InsuSensCalc/",
       "stargazers_count": 2,
-      "forks_count": 0,
-      "pushed_at": "2026-10-06T20:40:35Z",
+      "forks_count": 1,
+      "pushed_at": "2026-12-24T06:00:48Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/InsuSensCalc",
       "archived": false,
@@ -67,7 +67,7 @@
       "homepage": "https://sufyansuleman.github.io/isat/",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-10-12T09:13:06Z",
+      "pushed_at": "2026-11-07T02:25:27Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/isat",
       "archived": false,
@@ -106,6 +106,30 @@
       "pushed_at": "2026-09-27T10:15:37Z",
       "topics": [],
       "html_url": "https://github.com/sufyansuleman/platform-trial-data-management",
+      "archived": false,
+      "private": false
+    },
+    "R_analysis": {
+      "description": "Data Analysis with R, a free course for researchers in biology and health",
+      "language": null,
+      "homepage": "https://sufyansuleman.github.io/R_analysis/",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-28T19:29:13Z",
+      "topics": [],
+      "html_url": "https://github.com/sufyansuleman/R_analysis",
+      "archived": false,
+      "private": false
+    },
+    "R_research": {
+      "description": "Research with R, 12 case studies with real data from biology and health",
+      "language": "JavaScript",
+      "homepage": "https://sufyansuleman.github.io/R_research/",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-28T20:05:47Z",
+      "topics": [],
+      "html_url": "https://github.com/sufyansuleman/R_research",
       "archived": false,
       "private": false
     }
