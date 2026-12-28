@@ -23,7 +23,7 @@ bio_long: |
 
   Alongside this, I contribute exome sequencing analysis and variant interpretation to collaborative studies of rare inherited disorders, including in consanguineous families. I also build open-source R packages for metabolic and clinical biomarkers, released on CRAN, so that the methods I use are available to others.
 
-  Two people can follow the same diet, share a diagnosis or receive the same treatment, and still respond differently. I see these differences as biology rather than noise. My path through biochemistry, cancer genomics, experimental disease models and statistical genetics has been a way of studying them at different levels, from molecules to populations, and large human cohorts now let me read that variation and move from association towards understanding.
+  Two people can follow the same diet, share a diagnosis or receive the same treatment, and still respond differently. I see these differences as real biology. My path through biochemistry, cancer genomics, experimental disease models and statistical genetics has been a way of studying them at different levels, from molecules to populations, and large human cohorts now let me read that variation and move from association towards understanding.
 collaborations:
   - title: "Rare inherited disease: exome sequencing and variant interpretation"
     contribution: "exome data analysis and variant interpretation, and for the glycogen storage disease study also study design and drafting of methods and results."
