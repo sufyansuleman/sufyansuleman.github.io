@@ -35,6 +35,8 @@ selected:
 add: []
 
 entries:
+  # IsletCalc: ORCID lists one version; this DOI always resolves to the latest release.
+  "10.5281/zenodo.21420134": { doi: "10.5281/zenodo.21420133" }
   "10.1210/clinem/dgae882":
     topics: [Insulin resistance, Metabolic genomics]
     links: { supp: https://github.com/sufyansuleman/ir-grs-jcem-2024, code: https://github.com/sufyansuleman/ir-grs-jcem-2024 }

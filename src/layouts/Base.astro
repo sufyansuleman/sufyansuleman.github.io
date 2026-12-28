@@ -12,7 +12,8 @@ interface Props {
 
 const {
   title,
-  description = profile.bio_short,
+  // First sentence of the bio: search results show about 155 characters.
+  description = profile.bio_short.split('. ')[0] + '.',
   ogImage = '/og.png'
 } = Astro.props;
 

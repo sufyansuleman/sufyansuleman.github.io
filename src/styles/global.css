@@ -68,6 +68,8 @@ body {
 .dark .cv-domain { fill: #94A3B8; }
 .dark .cv-line { stroke: #233049; }
 .dark .cv-grid { stroke: #233049; }
+.dark .cv-motif-a { fill: #94A3B8; stroke: #94A3B8; }
+.dark .cv-stroke-a { stroke: #94A3B8; }
 .dark .cv-dot-fill { fill: #0B1220; }
 
 /* Dark-mode token overrides: brighter accent and lighter muted text on dark backgrounds */

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مزاج شناسی — اردو ترجمہ</title>
+  <title>مزاج شناسی، اردو ترجمہ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
@@ -284,20 +284,26 @@
     .subtitle, .meta-value, .eyebrow, .footer-note { line-height: 2; }
     article { line-height: 2.15; }
     .image-card figcaption { line-height: 1.95; }
+    .has-cover { display: flex; align-items: center; gap: 40px; padding: 28px; }
+    .book-cover { width: 240px; height: auto; flex-shrink: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(42, 24, 18, 0.22); }
     .read-count { margin: 28px 0 8px; text-align: center; color: var(--muted); font-size: 0.95rem; }
     @media (max-width: 720px) {
       article { line-height: 2.15; }
       h1 { line-height: 1.8; }
+      .has-cover { flex-direction: column; gap: 20px; text-align: center; }
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <section class="hero">
+    <section class="hero has-cover">
+      <img class="book-cover" src="/covers/mizaj-shanasi.jpg" width="600" height="960" alt="کتاب مزاج شناسی کا سرورق" />
+      <div>
       
       <h1>مزاج شناسی</h1>
       <p class="subtitle">اردو ترجمہ</p>
       
+    </div>
     </section>
 
     <article>

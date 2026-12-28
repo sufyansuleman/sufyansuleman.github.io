@@ -14,6 +14,7 @@ const books = [
     src: 'C:/HE_Sufyan/my_Books/mezaj_shenasi/publishing/mizaj-shanasi-urdu.html',
     assetsRoot: 'C:/HE_Sufyan/my_Books/mezaj_shenasi/assets',
     lang: 'ur',
+    cover: { src: '/covers/mizaj-shanasi.jpg', width: 600, height: 960, alt: 'کتاب مزاج شناسی کا سرورق' },
     // "N readers"; {n} is replaced with the count of unique visitors
     counterLabel: '{n} قارئین'
   }
@@ -48,6 +49,21 @@ for (const book of books) {
     'font-family: "Noto Nastaliq Urdu", "PreviewUrdu",'
   );
 
+  // no dashes on the site, the page title included
+  html = html.replace(/<title>(.*?)<\/title>/, (_, t) => `<title>${t.replace(/\s*[\u2013\u2014]\s*/g, '، ')}</title>`);
+
+  // cover beside the title, stacked above it on small screens
+  if (book.cover) {
+    const { src, width, height, alt } = book.cover;
+    html = html.replace(
+      /<section class="hero">([\s\S]*?)<\/section>/,
+      (_, inner) => `<section class="hero has-cover">
+      <img class="book-cover" src="${src}" width="${width}" height="${height}" alt="${alt}" />
+      <div>${inner}</div>
+    </section>`
+    );
+  }
+
   // Nastaliq is a tall script and the source styles are set for a fallback
   // font, so lines collide once the web font swaps in. These overrides are
   // appended last, after the source CSS, so they win without touching it.
@@ -62,10 +78,13 @@ for (const book of books) {
     .subtitle, .meta-value, .eyebrow, .footer-note { line-height: 2; }
     article { line-height: 2.15; }
     .image-card figcaption { line-height: 1.95; }
+    .has-cover { display: flex; align-items: center; gap: 40px; padding: 28px; }
+    .book-cover { width: 240px; height: auto; flex-shrink: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(42, 24, 18, 0.22); }
     .read-count { margin: 28px 0 8px; text-align: center; color: var(--muted); font-size: 0.95rem; }
     @media (max-width: 720px) {
       article { line-height: 2.15; }
       h1 { line-height: 1.8; }
+      .has-cover { flex-direction: column; gap: 20px; text-align: center; }
     }
   </style>
 </head>`
