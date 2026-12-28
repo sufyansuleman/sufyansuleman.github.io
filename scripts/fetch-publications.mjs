@@ -6,7 +6,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const ORCID_ID = '0000-0001-6612-6915';
 const OUT_DIR = new URL('../src/data/generated/', import.meta.url);
 const OUT_FILE = new URL('../src/data/generated/works.json', import.meta.url);
-const MAILTO = 'sufyansuleman@hotmail.com';
+// Generic client name: no personal contact details are sent to outside services.
+const USER_AGENT = 'academic-site-build';
 const DELAY_MS = 150;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -28,7 +29,7 @@ function rebuildAbstract(invertedIndex) {
 
 async function fetchOrcidWorks() {
   const res = await fetch(`https://pub.orcid.org/v3.0/${ORCID_ID}/works`, {
-    headers: { Accept: 'application/json' }
+    headers: { Accept: 'application/json', 'User-Agent': USER_AGENT }
   });
   if (!res.ok) throw new Error(`ORCID works fetch failed: HTTP ${res.status}`);
   const data = await res.json();
@@ -36,8 +37,8 @@ async function fetchOrcidWorks() {
 }
 
 async function fetchOpenAlex(doi) {
-  const url = `https://api.openalex.org/works/https://doi.org/${doi}?mailto=${MAILTO}`;
-  const res = await fetch(url);
+  const url = `https://api.openalex.org/works/https://doi.org/${doi}`;
+  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
   if (!res.ok) {
     console.warn(`warning: OpenAlex ${res.status} for doi ${doi}`);
     return null;
