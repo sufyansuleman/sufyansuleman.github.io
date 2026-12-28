@@ -24,20 +24,22 @@ topics:
 
 exclude: []
 
-# Home page "Selected publications", in display order.
+# Home page "Selected publications", in display order: newest first.
 selected:
-  - "10.1210/clinem/dgae275"
+  - "10.1159/000553060"
   - "10.1210/clinem/dgae882"
   - "10.1038/s41598-025-98507-w"
+  - "10.1210/clinem/dgae275"
   - "10.1038/s41588-023-01408-9"
-  - "10.1159/000553060"
 
 add: []
 
 entries:
+  # year: set where ORCID has the online-first year; the site and CV use the journal issue year.
   # IsletCalc: ORCID lists one version; this DOI always resolves to the latest release.
   "10.5281/zenodo.21420134": { doi: "10.5281/zenodo.21420133" }
   "10.1210/clinem/dgae882":
+    year: 2025
     topics: [Insulin resistance, Metabolic genomics]
     links: { supp: https://github.com/sufyansuleman/ir-grs-jcem-2024, code: https://github.com/sufyansuleman/ir-grs-jcem-2024 }
   "10.1210/clinem/dgae275":
@@ -47,9 +49,9 @@ entries:
   "10.1038/s41588-023-01408-9": { topics: [Metabolic genomics] }
   "10.1038/s41598-020-68972-6": { topics: [Metabolic genomics] }
   "10.1159/000553060": { topics: [Rare disease genetics] }
-  "10.1111/cge.14444": { topics: [Rare disease genetics], type: journal-article }
-  "10.1002/jgm.3601": { topics: [Rare disease genetics] }
-  "10.1007/s00251-022-01278-1": { topics: [Rare disease genetics] }
+  "10.1111/cge.14444": { year: 2024, topics: [Rare disease genetics], type: journal-article }
+  "10.1002/jgm.3601": { year: 2024, topics: [Rare disease genetics] }
+  "10.1007/s00251-022-01278-1": { year: 2023, topics: [Rare disease genetics] }
   "10.1007/s10048-022-00692-7": { topics: [Rare disease genetics] }
   "10.1016/j.cell.2018.06.003": { topics: [Cancer genetics] }
   "10.1158/0008-5472.can-17-1721": { topics: [Cancer genetics] }

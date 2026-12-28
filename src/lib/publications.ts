@@ -40,6 +40,7 @@ interface PublicationOverride {
   journal?: string;
   title?: string;
   doi?: string;
+  year?: number;
 }
 
 interface PublicationsYaml {
@@ -88,6 +89,7 @@ function applyOverride(pub: Omit<Publication, 'topics' | 'links'>): Publication 
     ...pub,
     title: override?.title ?? pub.title,
     doi: override?.doi ?? pub.doi,
+    year: override?.year ?? pub.year,
     type: override?.type ?? pub.type,
     journal: override?.journal ?? (pub.journal ? normaliseCase(pub.journal) : pub.journal),
     authors: pub.authors.map((a) => ({ ...a, name: normaliseCase(a.name) })),

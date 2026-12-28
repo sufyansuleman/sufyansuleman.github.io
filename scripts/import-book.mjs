@@ -14,6 +14,7 @@ const books = [
     src: 'C:/HE_Sufyan/my_Books/mezaj_shenasi/publishing/mizaj-shanasi-urdu.html',
     assetsRoot: 'C:/HE_Sufyan/my_Books/mezaj_shenasi/assets',
     lang: 'ur',
+    backLabel: 'سفیان سلیمان کی کتابیں',
     cover: { src: '/covers/mizaj-shanasi.jpg', width: 600, height: 960, alt: 'کتاب مزاج شناسی کا سرورق' },
     // "N readers"; {n} is replaced with the count of unique visitors
     counterLabel: '{n} قارئین'
@@ -64,6 +65,13 @@ for (const book of books) {
     );
   }
 
+  // link back to the site, above the title
+  html = html.replace(
+    /<main class="page">/,
+    `<main class="page">
+    <nav class="site-link"><a href="/books/">${book.backLabel}</a></nav>`
+  );
+
   // Nastaliq is a tall script and the source styles are set for a fallback
   // font, so lines collide once the web font swaps in. These overrides are
   // appended last, after the source CSS, so they win without touching it.
@@ -78,6 +86,9 @@ for (const book of books) {
     .subtitle, .meta-value, .eyebrow, .footer-note { line-height: 2; }
     article { line-height: 2.15; }
     .image-card figcaption { line-height: 1.95; }
+    .site-link { margin: 0 8px 14px; font-size: 1rem; }
+    .site-link a { color: var(--accent); text-decoration: none; }
+    .site-link a:hover { text-decoration: underline; }
     .has-cover { display: flex; align-items: center; gap: 40px; padding: 28px; }
     .book-cover { width: 240px; height: auto; flex-shrink: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(42, 24, 18, 0.22); }
     .read-count { margin: 28px 0 8px; text-align: center; color: var(--muted); font-size: 0.95rem; }

@@ -111,12 +111,13 @@
 
 #let excluded = pubcfg.exclude
 #let ov(id) = pubcfg.entries.at(id, default: (:))
+#let yr(p) = ov(p.id).at("year", default: p.year)
 #let kind(p) = ov(p.id).at("type", default: p.type)
 #let articles = (
   works.publications
     .filter(p => p.id not in excluded)
     .filter(p => kind(p) == "journal-article" and not p.title.starts-with("Abstract "))
-    .sorted(key: p => (-p.year, p.title))
+    .sorted(key: p => (-yr(p), p.title))
 )
 #let first-author = articles.filter(p => p.authors.len() > 0 and p.authors.at(0).is_self)
 
@@ -135,7 +136,7 @@
 
 #for p in articles [
   #block(breakable: false, spacing: 0.8em)[
-    #author-line(p.authors)#if p.authors.len() > 0 [.] #p.title. #emph(ov(p.id).at("journal", default: p.journal)), #p.year.#if p.doi != none [ #link("https://doi.org/" + p.doi)[doi:#p.doi]]
+    #author-line(p.authors)#if p.authors.len() > 0 [.] #p.title. #emph(ov(p.id).at("journal", default: p.journal)), #yr(p).#if p.doi != none [ #link("https://doi.org/" + p.doi)[doi:#p.doi]]
   ]
 ]
 

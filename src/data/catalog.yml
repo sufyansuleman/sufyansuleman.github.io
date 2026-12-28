@@ -180,7 +180,7 @@ items:
 
   - slug: ir-grs-jcem-2024
     category: dataset
-    title: Insulin-resistance genetic risk scores (JCEM 2024)
+    title: Insulin-resistance genetic risk scores (JCEM 2025)
     tagline: Supplementary tables, data files and code for the adult-based IR-GRS article
     icon: lucide:folder-archive
     featured: false
