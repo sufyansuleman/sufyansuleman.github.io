@@ -20,6 +20,10 @@ function metaLine(course: NonNullable<(typeof courses)[number]['course']>): stri
       title="Courses"
       lede="Open, self-paced courses for researchers and statistical programmers."
     />
+    <div class="mt-10 max-w-3xl">
+      <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Why learn this yourself</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink dark:text-[#E5EAF2]">AI tools can now write code and run an analysis in seconds. They are useful, and I use them in my own work. But they can be wrong in ways that look right, and only someone who understands the method will notice. Knowing what a test assumes, what a line of code does and what a result means is what lets you check the answer, catch the error and stand behind your conclusions. These courses are written to build that understanding, so that you use AI with judgment rather than on trust.</p>
+    </div>
     <div class="mt-12 space-y-6">
       {courses.map((item) => {
         return (
