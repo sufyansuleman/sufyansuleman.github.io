@@ -15,7 +15,7 @@ const books = [
     assetsRoot: 'C:/HE_Sufyan/my_Books/mezaj_shenasi/assets',
     lang: 'ur',
     backLabel: 'سفیان سلیمان کی کتابیں',
-    cover: { src: '/covers/mizaj-shanasi.jpg', width: 600, height: 960, alt: 'کتاب مزاج شناسی کا سرورق' },
+    cover: { src: '/covers/mizaj-shanasi.jpg', width: 800, height: 1200, alt: 'کتاب مزاج شناسی کا سرورق' },
     // "N readers"; {n} is replaced with the count of unique visitors
     counterLabel: '{n} قارئین'
   }
