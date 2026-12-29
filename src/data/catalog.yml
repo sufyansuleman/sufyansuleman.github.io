@@ -139,7 +139,7 @@ items:
       level: Intermediate
       duration: "30-90 minutes per case study"
       audience: Researchers in biology and health
-      format: "Self-paced, 12 case studies"
+      format: "Self-paced, 13 case studies"
       series: { number: 3, forYouIf: "You want to see whole projects with real data in your field" }
     cover:
       what: "Case studies with real data from biology and health"
