@@ -7,6 +7,10 @@ const COVERS = [
   {
     from: 'https://raw.githubusercontent.com/sufyansuleman/genetics-intro/main/assets/cover.png',
     to: new URL('../public/covers/genetics-intro.jpg', import.meta.url)
+  },
+  {
+    from: 'https://raw.githubusercontent.com/sufyansuleman/consanguinity-urdu/main/assets/cover/cover-1200.webp',
+    to: new URL('../public/covers/nasl-dar-nasl.jpg', import.meta.url)
   }
 ];
 
