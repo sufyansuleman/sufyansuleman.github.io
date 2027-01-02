@@ -131,7 +131,12 @@
   } else {
     let head = authors.slice(0, 3).map(fmt).join(", ")
     let self-pos = authors.position(a => a.is_self)
-    if self-pos != none and self-pos >= 3 { [#head, …, #strong(authors.at(self-pos).name)] } else { [#head, et al] }
+    if self-pos != none and self-pos >= 3 {
+      // Up to two names after his own, so that he is not read as the last author.
+      let end = calc.min(self-pos + 3, authors.len())
+      let tail = authors.slice(self-pos, end).map(fmt).join(", ")
+      [#head, #if self-pos > 3 […, ]#tail#if end < authors.len() [, et al]]
+    } else { [#head, et al] }
   }
 }
 
