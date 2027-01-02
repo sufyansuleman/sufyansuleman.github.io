@@ -178,4 +178,4 @@
 
 // -- Languages -----------------------------------------------------------
 = Languages
-#cv.languages.map(l => l.language + " (" + lower(l.level) + ")").join(", ")
+#cv.languages.map(l => [#l.language (#lower(l.level))]).join(linebreak())

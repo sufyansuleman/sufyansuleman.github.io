@@ -303,7 +303,9 @@ const sections = [
 
         <section id="languages">
           <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Languages</h2>
-          <p class="mt-4 text-ink dark:text-white">{cv.languages.map((l) => `${l.language} (${l.level.toLowerCase()})`).join(', ')}</p>
+          <ul class="mt-4 space-y-1 text-ink dark:text-white">
+            {cv.languages.map((l) => <li>{l.language} ({l.level.toLowerCase()})</li>)}
+          </ul>
         </section>
 
       </div>
