@@ -58,8 +58,17 @@ entries:
   "10.1038/s41467-018-04451-x": { topics: [Cancer genetics] }
   "10.1158/1538-7445.am2017-1280": { topics: [Cancer genetics], type: conference-paper }
   "10.1016/j.ajur.2017.04.003": { topics: [Cancer genetics], journal: "Asian Journal of Urology" }
-  "orcid:217864455": { topics: [Psychiatric genomics, Obesity] }
-  "orcid:217864456": { topics: [Psychiatric genomics, Obesity] }
+  # ESHG 2025 abstracts: ORCID has no authors, volume or pages for these.
+  "orcid:217864455":
+    topics: [Psychiatric genomics, Obesity]
+    authors: [Asmat Ullah, Trine Tollerup Nielsen, Roelof A. J. Smit, Sufyan Suleman, Ruth J. F. Loos, Ditte Demontis]
+    volume: "33"
+    pages: "1045-1046"
+  "orcid:217864456":
+    topics: [Psychiatric genomics, Obesity]
+    authors: [Sufyan Suleman, Trine T. Nielsen, Asmat Ullah, Romane J. Launay, Roelof A. J. Smit, The GIANT Consortium, Psychiatric Genomics Consortium, Ruth J. F. Loos, Ditte Demontis]
+    volume: "33"
+    pages: "1036-1037"
   # World Congress of Psychiatric Genetics 2026 abstracts, published in a European
   # Neuropsychopharmacology supplement; ORCID types them as journal articles.
   "10.1016/j.euroneuro.2026.113425":
