@@ -51,7 +51,7 @@ research_areas:
     blurb: "Exome sequencing analysis and variant interpretation in families with rare disorders."
     projects: []
   - slug: software
-    name: "Open research software"
+    name: "Open research tools"
     blurb: "R packages and reproducible pipelines for metabolic and clinical biomarkers."
     projects: []
     tools: [HealthMarkers, InsuSensCalc, IsletCalc]

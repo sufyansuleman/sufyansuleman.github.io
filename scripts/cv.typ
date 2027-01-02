@@ -140,8 +140,16 @@
   ]
 ]
 
-// -- Software -----------------------------------------------------------
-= Software
+// -- Tools -----------------------------------------------------------
+= Book
+#list(..cv.books.map(b => [
+  #strong[#b.title]
+  #if get(b, "details") != none [ · #b.details]
+  · #b.year
+  #if get(b, "doi") != none [ · #link("https://doi.org/" + b.doi)[doi:#b.doi]]
+]))
+
+= Tools
 #list(..cv.software.map(s => [
   #strong[#s.name], #s.role
   #if get(s, "platform") != none [ · #s.platform]

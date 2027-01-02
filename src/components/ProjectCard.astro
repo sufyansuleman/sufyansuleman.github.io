@@ -58,7 +58,7 @@ const contributionLinks: RelatedLink[] = (project.related.contributions ?? []).m
 
 const links = [
   { heading: 'Papers', links: pubLinks },
-  { heading: 'Software', links: itemLinks(project.related.tools, 'Software') },
+  { heading: 'Tool', links: itemLinks(project.related.tools, 'Tool') },
   { heading: 'Courses', links: itemLinks(project.related.courses, 'Course') },
   { heading: 'Data', links: itemLinks(project.related.datasets ?? [], 'Dataset') },
   { heading: 'Consortium contributions', links: contributionLinks }

@@ -29,6 +29,8 @@ const sections = [
   { id: 'research-experience', label: 'Research experience' },
   { id: 'grants', label: 'Grants' },
   { id: 'teaching', label: 'Teaching and supervision' },
+  { id: 'book', label: 'Book' },
+  { id: 'tools', label: 'Tools' },
   { id: 'consortia', label: 'Consortia' },
   { id: 'talks', label: 'Conference abstracts and posters' },
   { id: 'service', label: 'Service and memberships' },
@@ -222,6 +224,33 @@ const sections = [
             ))}
           </ul>
           <p class="mt-4"><a href="/courses/" class="text-accent hover:text-accent-hover">Open courses</a></p>
+        </section>
+
+        <section id="book">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Book</h2>
+          <ul class="mt-4 space-y-2">
+            {cv.books.map((b) => (
+              <li>
+                <a href={b.url} class="font-semibold text-ink hover:text-accent dark:text-white" target="_blank" rel="noopener noreferrer">{b.title}</a>
+                <span class="text-muted">, {[b.details, b.year].filter(Boolean).join(' · ')}</span>
+                {b.doi && <span class="text-muted"> · <a href={`https://doi.org/${b.doi}`} class="text-accent hover:text-accent-hover" target="_blank" rel="noopener noreferrer">doi:{b.doi}</a></span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="tools">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Tools</h2>
+          <ul class="mt-4 space-y-2">
+            {cv.software.map((s) => (
+              <li>
+                <a href={s.url} class="font-semibold text-ink hover:text-accent dark:text-white" target="_blank" rel="noopener noreferrer">{s.name}</a>
+                <span class="text-muted">, {[s.role, s.platform].filter(Boolean).join(' · ')}</span>
+                {s.doi && <span class="text-muted"> · <a href={`https://doi.org/${s.doi}`} class="text-accent hover:text-accent-hover" target="_blank" rel="noopener noreferrer">doi:{s.doi}</a></span>}
+                {s.note && <p class="text-muted">{s.note}</p>}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="consortia">

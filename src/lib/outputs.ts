@@ -2,7 +2,7 @@ import type { CatalogItem } from './catalog';
 import { isConference, type Publication } from './publications';
 import { profile } from './data';
 
-export type OutputType = 'Journal article' | 'Conference abstract' | 'Software' | 'Course' | 'Dataset' | 'Archive';
+export type OutputType = 'Journal article' | 'Conference abstract' | 'Tool' | 'Course' | 'Dataset' | 'Archive';
 
 export interface Output {
   id: string;

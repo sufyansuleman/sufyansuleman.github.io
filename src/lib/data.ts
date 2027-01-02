@@ -87,6 +87,14 @@ export interface CvSupervision {
   org: string;
 }
 
+export interface CvBook {
+  title: string;
+  year: number;
+  details?: string;
+  url?: string;
+  doi?: string;
+}
+
 export interface CvSoftware {
   name: string;
   role: string;
@@ -159,6 +167,7 @@ export interface Cv {
   education: CvEducation[];
   teaching: CvTeaching[];
   supervision: CvSupervision[];
+  books: CvBook[];
   software: CvSoftware[];
   consortia: CvConsortium[];
   talks: CvTalk[];
