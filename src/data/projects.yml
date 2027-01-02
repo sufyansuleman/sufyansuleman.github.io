@@ -66,8 +66,8 @@ projects:
     title: "Cancer functional genomics, Oulu"
     status: completed
     period:
-      start: "2017-01"
-      end: "2019-08"
+      start: "2017"
+      end: "2018"
     summary: "Functional genomics of prostate and breast cancer susceptibility loci in the Gong-Hong Wei lab, combining wet-lab experiments with statistical and computational GWAS follow-up analysis."
     role: "Research assistant / MSc researcher"
     methods:
@@ -91,7 +91,7 @@ projects:
     status: completed
     period:
       start: "2018-06"
-      end: "2019-08"
+      end: "2019-09"
     summary: "Identified a skin-based protein biomarker (Trisk 95/Triadin) mirroring systemic blood glucose in a type 1 diabetic mouse model, in the Vainio Laboratory of Developmental Biology, Oulu."
     role: "Researcher, performed the promoter luciferase reporter study"
     methods:

@@ -48,8 +48,8 @@ positions:
     org: "Biocenter Oulu / Oulu University Hospital"
     dept: "Gong-Hong Wei lab"
     location: "Oulu, Finland"
-    start: "2017-01"
-    end: "2019-08"
+    start: "2017"
+    end: "2018"
     highlights:
       - "Laboratory of Professor Gong-Hong Wei. Identified and functionally characterised prostate and breast cancer susceptibility loci, from association signal to causal variant, target gene and mechanism."
   - title: "Research Assistant, Vainio lab (developmental biology)"
@@ -57,9 +57,9 @@ positions:
     dept: "Seppo J. Vainio lab, Laboratory of Developmental Biology"
     location: "Oulu, Finland"
     start: "2018-06"
-    end: "2019-08"
+    end: "2019-09"
     highlights:
-      - "Laboratory of Professor Seppo J. Vainio, held concurrently with the position above."
+      - "Laboratory of Professor Seppo J. Vainio."
       - "Performed a promoter reporter study establishing a skin-expressed protein as a readout of systemic glucose state, and worked with skin organoid and stem-cell models for biomarker discovery."
 
 education:
