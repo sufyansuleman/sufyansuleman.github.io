@@ -111,6 +111,7 @@ teaching:
   - title: "R course series in four parts: Getting Started with R, Data Analysis with R, Research with R and Statistics with R"
     role: "Author"
     org: "Open, self-paced online courses"
+    open: true
     period: "2026"
 supervision:
   - text: "Four bachelor medical students supervised through complete research projects of 10 ECTS each, externally examined: one from March to June 2026, two from October to December 2025 and one from February to May 2025."

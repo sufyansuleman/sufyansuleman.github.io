@@ -74,6 +74,8 @@ export interface CvEducation {
 }
 
 export interface CvTeaching {
+  // Open online course: on the CV, but not under university teaching on the Teaching page.
+  open?: boolean;
   title: string;
   role: string;
   org: string;
