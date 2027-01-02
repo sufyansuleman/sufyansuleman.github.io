@@ -214,6 +214,7 @@ const sections = [
               <li>
                 <span class="font-semibold text-ink dark:text-white">{t.title}</span>
                 <span class="text-muted">, {t.role} · {t.org} · {t.period}</span>
+                {t.note && <p class="text-muted">{t.note}</p>}
               </li>
             ))}
             {cv.supervision.map((s) => (
