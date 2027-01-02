@@ -47,6 +47,7 @@ research_areas:
     blurb: "Shared genetics and biology of obesity, ADHD and depression in biobank-scale cohorts."
     projects:
       - adhd-obesity-genetics
+      - fat-cell-biology
   - slug: rare-disease
     name: "Rare inherited disease"
     blurb: "Exome sequencing analysis and variant interpretation in families with rare disorders."

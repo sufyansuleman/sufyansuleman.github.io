@@ -29,6 +29,25 @@ projects:
       datasets: []
     milestones: []
 
+  - slug: fat-cell-biology
+    title: "Genetic risk and fat cell biology"
+    status: active
+    period:
+      start: "2025-03"
+    summary: "Linking polygenic risk to image-based cell features in adipose-derived stem cells from 137 donors, at the NNF Center for Genomic Mechanisms of Disease, Broad Institute of MIT and Harvard."
+    role: "Visiting Postdoctoral Scholar"
+    methods:
+      - "Polygenic risk scoring"
+      - "LipocyteProfiler cell imaging"
+      - "Association testing with cell features"
+    outcomes: []
+    related:
+      publications: []
+      tools: []
+      courses: []
+      datasets: []
+    milestones: []
+
   - slug: insulin-sensitivity-genetics
     title: "Genetics of insulin sensitivity and T2D"
     status: completed
