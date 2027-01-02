@@ -11,7 +11,8 @@ socials:
   orcid: "https://orcid.org/0000-0001-6612-6915"
   linkedin: "https://www.linkedin.com/in/sufyan-suleman/"
   scholar: "https://scholar.google.com/citations?user=1-HFFcUAAAAJ"
-  email: "sufyansuleman@hotmail.com"
+  email: "sufyan@biomed.au.dk"
+email_personal: "sufyansuleman@hotmail.com"
 emails_institutional:
   - label: "Aarhus University"
     address: "sufyan@biomed.au.dk"

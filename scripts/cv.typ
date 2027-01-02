@@ -49,6 +49,7 @@
   #v(0.2em)
   #text(size: 9pt)[
     #link("mailto:" + profile.socials.email)[#profile.socials.email]
+    · #link("mailto:" + profile.email_personal)[#profile.email_personal]
     · #link("https://sufyansuleman.github.io/")[sufyansuleman.github.io]
     · #link(profile.socials.orcid)[ORCID 0000-0001-6612-6915]
     #if profile.socials.scholar != none and profile.socials.scholar != "" [· #link(profile.socials.scholar)[Google Scholar]]

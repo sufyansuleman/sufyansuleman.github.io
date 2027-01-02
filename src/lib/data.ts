@@ -40,6 +40,7 @@ export interface Profile {
   bio_short: string;
   bio_long: string;
   emails_institutional?: { label: string; address: string }[];
+  email_personal?: string;
   analytics?: { goatcounter?: string; since?: string };
   research_areas: ResearchArea[];
   languages: Language[];

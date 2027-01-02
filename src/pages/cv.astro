@@ -17,6 +17,10 @@ const socials = [
 ].filter((s) => s.href);
 
 const [emailUser, emailDomain] = profile.socials.email.split('@');
+const emails = [
+  ...(profile.emails_institutional ?? []),
+  ...(profile.email_personal ? [{ label: 'Personal', address: profile.email_personal }] : []),
+];
 
 const bioParagraphs = profile.bio_long.trim().split(/\n\s*\n/);
 
@@ -57,10 +61,10 @@ const sections = [
         {profile.affiliation_secondary && <p class="text-sm text-muted">{profile.affiliation_secondary}</p>}
         <p class="mt-1 text-sm text-muted">{profile.location}</p>
 
-        {profile.emails_institutional && profile.emails_institutional.length > 0 && (
+        {emails.length > 0 && (
           <p class="mt-3 text-sm text-muted">
-            Institutional email
-            {profile.emails_institutional.map((e, i) => (
+            Email
+            {emails.map((e, i) => (
               <>
                 {i === 0 ? ' ' : ', '}
                 <a
