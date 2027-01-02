@@ -40,7 +40,7 @@ projects:
     methods:
       - "GWAS of 21 insulin sensitivity indices"
       - "Genetic risk score development"
-      - "Cross-cohort validation (adult to paediatric)"
+      - "Adult-based risk scores tested in children and adolescents"
     outcomes:
       - "Three first-author publications"
       - "PhD thesis submitted and defended"
