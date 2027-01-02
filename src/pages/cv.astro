@@ -5,6 +5,8 @@ import { Icon } from 'astro-icon/components';
 import { existsSync } from 'node:fs';
 import { profile, cv } from '../lib/data';
 import { formatPeriod } from '../lib/dates';
+import { getPublications, isConference } from '../lib/publications';
+import { pubToOutput } from '../lib/outputs';
 
 // The PDF is built locally (npm run cv:pdf, output to public/cv.pdf); the button only appears once it exists.
 const hasPdf = existsSync('public/cv.pdf');
@@ -27,6 +29,9 @@ const bioParagraphs = profile.bio_long.trim().split(/\n\s*\n/);
 const currentPositions = cv.positions.filter((p) => p.end === 'present');
 const pastPositions = cv.positions.filter((p) => p.end !== 'present');
 
+const articles = getPublications().filter((p) => !isConference(p));
+const firstAuthorArticles = articles.filter((p) => p.authors[0]?.is_self);
+
 const sections = [
   { id: 'biography', label: 'Biography' },
   { id: 'current-position', label: 'Current position' },
@@ -34,6 +39,7 @@ const sections = [
   { id: 'research-experience', label: 'Research experience' },
   { id: 'grants', label: 'Grants' },
   { id: 'teaching', label: 'Teaching and supervision' },
+  { id: 'publications', label: 'Publications' },
   { id: 'book', label: 'Book' },
   { id: 'tools', label: 'Tools' },
   { id: 'consortia', label: 'Consortia' },
@@ -229,6 +235,21 @@ const sections = [
             ))}
           </ul>
           <p class="mt-4"><a href="/courses/#open-courses" class="text-accent hover:text-accent-hover">Open courses</a></p>
+        </section>
+
+        <section id="publications">
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Publications</h2>
+          <p class="mt-4 text-muted">{articles.length} journal articles, {firstAuthorArticles.length} as first author</p>
+          <h3 class="mt-4 font-semibold text-ink dark:text-white">First-author articles</h3>
+          <ul class="mt-2 space-y-2">
+            {firstAuthorArticles.map((p) => (
+              <li>
+                <a href={pubToOutput(p).href} class="text-accent hover:text-accent-hover" target="_blank" rel="noopener noreferrer">{p.title}</a>
+                <span class="text-muted">, {p.journal}, {p.year}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4"><a href="/publications/" class="text-accent hover:text-accent-hover">All publications</a></p>
         </section>
 
         <section id="book">
