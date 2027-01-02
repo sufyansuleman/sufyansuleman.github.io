@@ -30,14 +30,14 @@ const sections = [
   { id: 'grants', label: 'Grants' },
   { id: 'teaching', label: 'Teaching and supervision' },
   { id: 'consortia', label: 'Consortia' },
-  { id: 'talks', label: 'Talks and posters' },
+  { id: 'talks', label: 'Conference abstracts and posters' },
   { id: 'service', label: 'Service and memberships' },
   { id: 'awards', label: 'Awards' },
   { id: 'languages', label: 'Languages' }
 ];
 ---
 
-<Base title="CV" description="Curriculum vitae of Sufyan Suleman, human geneticist, with positions, education, grants, teaching and supervision, talks and awards.">
+<Base title="CV" description="Curriculum vitae of Sufyan Suleman, human geneticist, with positions, education, grants, teaching and supervision, conference abstracts and awards.">
   <section class="container-x py-20">
     <div class="grid gap-10 lg:grid-cols-[240px_1fr] lg:items-start">
       <img
@@ -237,7 +237,7 @@ const sections = [
         </section>
 
         <section id="talks">
-          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Talks and posters</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-primary dark:text-white sm:text-3xl">Conference abstracts and posters</h2>
           <ul class="mt-4 space-y-1">
             {cv.talks.map((t) => (
               <li class="text-ink dark:text-white">{t.title}<span class="text-muted">, {t.venue}, {t.year} ({t.type})</span></li>

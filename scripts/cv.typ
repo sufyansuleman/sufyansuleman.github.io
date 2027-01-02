@@ -149,8 +149,8 @@
   #if get(s, "doi") != none [ · #link("https://doi.org/" + s.doi)[doi:#s.doi]]
 ]))
 
-// -- Talks and posters -----------------------------------------------------
-= Talks and posters
+// -- Conference abstracts and posters -----------------------------------------------------
+= Conference abstracts and posters
 #list(..cv.talks.map(t => [#t.title, #t.venue, #t.year (#t.type)]))
 
 // -- Service and memberships -----------------------------------------------
