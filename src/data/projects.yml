@@ -61,8 +61,9 @@ projects:
       - "Genetic risk score development"
       - "Adult-based risk scores tested in children and adolescents"
     outcomes:
-      - "Three first-author publications"
-      - "PhD thesis submitted and defended"
+      - "Fasting and glucose-stimulated indices of insulin sensitivity mostly share a common genetic background, but they have distinct associations with type 2 diabetes risk variants, tested in 5,343 people."
+      - "Three genetic risk scores for insulin resistance, built from adult genome-wide studies, were associated with cardiometabolic traits in 3,484 children and adolescents."
+      - "Of 678 variants associated with body mass index, 20 were also associated with insulin sensitivity in 5,007 people without diabetes, and six remained after adjusting for body mass index."
     related:
       publications:
         - "10.1210/clinem/dgae275"
