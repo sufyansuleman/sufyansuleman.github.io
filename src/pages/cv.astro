@@ -4,6 +4,7 @@ import ButtonLink from '../components/ButtonLink.astro';
 import { Icon } from 'astro-icon/components';
 import { existsSync } from 'node:fs';
 import { profile, cv } from '../lib/data';
+import { formatPeriod } from '../lib/dates';
 
 // The PDF is built locally (npm run cv:pdf, output to public/cv.pdf); the button only appears once it exists.
 const hasPdf = existsSync('public/cv.pdf');
@@ -150,7 +151,7 @@ const sections = [
             {currentPositions.map((p) => (
               <div>
                 <p class="font-semibold text-ink dark:text-white">{p.title}, {p.org}</p>
-                <p class="text-muted">{p.location} · {p.start} - Present</p>
+                <p class="text-muted">{p.location} · {formatPeriod(p.start)}</p>
                 {p.summary && <p class="mt-1 text-muted">{p.summary}</p>}
                 {p.highlights && p.highlights.length > 0 && (
                   <ul class="mt-2 list-disc space-y-1 pl-5 text-muted">
@@ -168,7 +169,7 @@ const sections = [
             {cv.education.map((e) => (
               <div>
                 <p class="font-semibold text-ink dark:text-white">{e.degree}, {e.field}</p>
-                <p class="text-muted">{e.institution} · {e.location} · {e.start} - {e.end}</p>
+                <p class="text-muted">{e.institution} · {e.location} · {formatPeriod(e.start, e.end)}</p>
                 {e.thesis && <p class="mt-1 text-muted">Thesis: {e.thesis}</p>}
                 {e.supervisors && <p class="text-muted">Supervisors: {e.supervisors}</p>}
                 {e.defended && <p class="text-muted">Defended {e.defended}</p>}
@@ -184,7 +185,7 @@ const sections = [
             {pastPositions.map((p) => (
               <div>
                 <p class="font-semibold text-ink dark:text-white">{p.title}, {p.org}</p>
-                <p class="text-muted">{p.location} · {p.start} - {p.end}</p>
+                <p class="text-muted">{p.location} · {formatPeriod(p.start, p.end)}</p>
                 {p.summary && <p class="mt-1 text-muted">{p.summary}</p>}
                 {p.highlights && p.highlights.length > 0 && (
                   <ul class="mt-2 list-disc space-y-1 pl-5 text-muted">

@@ -1,4 +1,5 @@
 ---
+import { formatPeriod } from '../lib/dates';
 import Badge from './Badge.astro';
 import { getPublications, isConference } from '../lib/publications';
 import { getItem } from '../lib/catalog';
@@ -17,9 +18,7 @@ const statusLabels: Record<string, string> = {
   completed: 'Completed'
 };
 
-const periodLabel = project.period.end
-  ? `${project.period.start} - ${project.period.end}`
-  : `${project.period.start} - present`;
+const periodLabel = formatPeriod(project.period.start, project.period.end);
 
 const pubById = new Map(getPublications().map((p) => [p.id.toLowerCase(), p]));
 
