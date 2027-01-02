@@ -44,14 +44,6 @@ positions:
     highlights:
       - "GWAS of insulin resistance phenotypes"
       - "Data preparation and QC pipelines on the HPC of the Centre (Porus, later Esrum) and on Computerome"
-  - title: "Research Assistant, Wei lab (cancer functional genomics)"
-    org: "Biocenter Oulu / Oulu University Hospital"
-    dept: "Gong-Hong Wei lab"
-    location: "Oulu, Finland"
-    start: "2017"
-    end: "2018"
-    highlights:
-      - "Laboratory of Professor Gong-Hong Wei. Identified and functionally characterised prostate and breast cancer susceptibility loci, from association signal to causal variant, target gene and mechanism."
   - title: "Research Assistant, Vainio lab (developmental biology)"
     org: "Biocenter Oulu / Oulu University Hospital"
     dept: "Seppo J. Vainio lab, Laboratory of Developmental Biology"
@@ -61,6 +53,14 @@ positions:
     highlights:
       - "Laboratory of Professor Seppo J. Vainio."
       - "Performed a promoter reporter study establishing a skin-expressed protein as a readout of systemic glucose state, and worked with skin organoid and stem-cell models for biomarker discovery."
+  - title: "Research Assistant, Wei lab (cancer functional genomics)"
+    org: "Biocenter Oulu / Oulu University Hospital"
+    dept: "Gong-Hong Wei lab"
+    location: "Oulu, Finland"
+    start: "2017"
+    end: "2018"
+    highlights:
+      - "Laboratory of Professor Gong-Hong Wei. Identified and functionally characterised prostate and breast cancer susceptibility loci, from association signal to causal variant, target gene and mechanism."
 
 education:
   - degree: "PhD"
