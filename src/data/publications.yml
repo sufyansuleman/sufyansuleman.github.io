@@ -24,13 +24,13 @@ topics:
 
 exclude: []
 
-# Home page "Selected publications", in display order: newest first.
+# Home page "Selected publications", in display order: first-author papers first, then collaborations.
 selected:
-  - "10.1159/000553060"
   - "10.1210/clinem/dgae882"
   - "10.1038/s41598-025-98507-w"
   - "10.1210/clinem/dgae275"
   - "10.1038/s41588-023-01408-9"
+  - "10.1159/000553060"
 
 add: []
 
